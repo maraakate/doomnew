@@ -3,11 +3,14 @@
 #define	BGCOLOR		7
 #define	FGCOLOR		8
 
+#if defined(__WATCOMC__) || (__DJGPP__)
 #include <dos.h>
 #include <io.h>
 #include <stdlib.h>
+#endif
 
 #ifdef __DJGPP__
+#include <dpmi.h>
 #include <unistd.h>
 #include <sys/stat.h>
 #endif
@@ -116,8 +119,8 @@ void G_BuildTiccmd (ticcmd_t* cmd);
 void D_DoAdvanceDemo (void);
 void mprintf(char *string); // FS: From OG Doom
 
-#ifdef __WATCOMC__
-void CleanExit(void) // FS: From Heretic
+#ifdef __WATCOMC__ /* FS: From Heretic */
+void CleanExit(void)
 {
 	union REGS regs;
 
@@ -127,11 +130,22 @@ void CleanExit(void) // FS: From Heretic
 	DEH_printf("DOOM Startup Aborted!\n");
 	exit(1);
 }
+#elif defined(__DJGPP__)
+void CleanExit(void)
+{
+	__dpmi_regs regs;
+
+	I_ShutdownKeyboard();
+	regs.x.ax = 0x3;
+	__dpmi_int(0x10, &regs);
+	DEH_printf("DOOM Startup Aborted!\n");
+	exit(1);
+}
 #endif
 
 void CheckAbortStartup(void) // FS: From Heretic
 {
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 	extern int lastpress;
 
 	if(lastpress == 1)
@@ -522,8 +536,6 @@ void D_DoAdvanceDemo (void)
 	}
 }
 
-
-
 //
 // D_StartTitle
 //
@@ -534,12 +546,13 @@ void D_StartTitle (void)
 	D_AdvanceDemo ();
 }
 
-#ifdef __WATCOMC__
+
 //====================================================
 //
 // Print (in color) a string
 //
 //====================================================
+#ifdef __WATCOMC__
 int getx(void)
 {
    union REGS r;
@@ -592,22 +605,72 @@ void dprint(char *string,int fg,int bg)
 		setxy(x,y);
    }
 }
+#elif defined(__DJGPP__)
+int getx(void)
+{
+   __dpmi_regs r;
+   r.h.ah = 3;
+   r.h.bh = 0;
+   __dpmi_int(0x10,&r);
+   return r.h.dl;
+}
+int gety(void)
+{
+   __dpmi_regs r;
+   r.h.ah = 3;
+   r.h.bh = 0;
+   __dpmi_int(0x10,&r);
+   return r.h.dh;
+}
+void setxy(int x,int y)
+{
+   __dpmi_regs r;
+	r.h.ah = 2;
+	r.h.bh = 0;
+	r.h.dh = y;
+	r.h.dl = x;
+	__dpmi_int(0x10,&r);
+}
+
+void dprint(char *string,int fg,int bg)
+{
+   __dpmi_regs r;
+   int   i,x,y;
+   char  color;
+
+   color = (bg << 4) | fg;
+
+	x = getx();
+	y = gety();
+
+   for (i = 0; i < strlen(string); i++)
+   {
+	  r.h.ah = 9;
+	  r.h.al = string[i];
+	  r.h.bh = 0;
+	  r.h.bl = color;
+	  r.x.cx = 1;
+	  __dpmi_int(0x10,&r);
+
+	  x++;
+	  if (x > 79)
+	 x = 0;
+		setxy(x,y);
+   }
+}
 #endif
 
-
-
-
 //	  print title for every printed line
-char			title[128];
+char title[128];
 void mprintf(char *string)
 {
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 	int x;
 	int	 y;
 #endif
 	
 	printf(string);
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 	x = getx();
 	y = gety();
 	setxy(0,0);	 
@@ -1085,6 +1148,15 @@ void D_DoomMain (void)
 		union REGS regs;
 		regs.w.ax = 3;
 		int386(0x10,&regs,&regs);
+		dprint (title,FGCOLOR,BGCOLOR);
+		// ADD SPACES TO BUMP EXE SIZE
+		DEH_printf("\nP_Init: Checking cmd-line parameters...\n");
+	}
+#elif defined(__DJGPP__)
+	{  
+		__dpmi_regs regs;
+		regs.x.ax = 3;
+		__dpmi_int(0x10,&regs);
 		dprint (title,FGCOLOR,BGCOLOR);
 		// ADD SPACES TO BUMP EXE SIZE
 		DEH_printf("\nP_Init: Checking cmd-line parameters...\n");

@@ -26,7 +26,7 @@
 #include "g_game.h"
 #include "m_misc.h"
 
-/* FS: Stubzz */
+/* FS: Stubs */
 void I_NetCmd (void){}
 void I_StartFrame (void){}
 void I_InitSound(void) {}
@@ -38,23 +38,17 @@ void I_ShutdownKeyboard (void);
 void I_Update (void);
 void I_ShutdownGraphics(void);
 
-/* FS: FIXME */
-#define dos_inportb		inportb
-#define dos_inportw		inportw
-#define dos_outportb		outportb
-#define dos_outportw		outportw
+int	mb_used = 6;
+extern boolean demorecording;
 
+/* FS: Video */
 #define STATUS_REGISTER_1    0x3da
-
 #define PEL_WRITE_ADR   0x3c8
 #define PEL_DATA                0x3c9
-
 static byte *disk_image = NULL; // FS: From Chocolate Doom
-static byte *saved_background; // FS: From Chocolate Doom
+static byte *saved_background = NULL; // FS: From Chocolate Doom
 #define LOADING_DISK_W 16
 #define LOADING_DISK_H 16
-
-int	mb_used = 6;
 int grmode;
 boolean novideo; // if true, stay in text mode for debugging
 
@@ -63,6 +57,11 @@ static boolean	mouse_avail;
 static boolean	mouseactive;
 static int		mouse_buttons;
 
+/* FS: Network */
+#define DOOMCOM_ID              0x12345678l
+extern  doomcom_t               *doomcom;
+
+/* FS: Keyboard */
 #define KBDQUESIZE 32
 byte keyboardque[KBDQUESIZE];
 int kbdtail, kbdhead;
@@ -224,12 +223,6 @@ byte*	I_AllocLow(int length)
     return mem;
 }
 
-
-//
-// I_Error
-//
-extern boolean demorecording;
-
 void I_Error (char *error, ...)
 {
     va_list	argptr;
@@ -256,9 +249,10 @@ void I_Error (char *error, ...)
 //
 // I_GetTime
 // returns time in 1/70th second tics
-//
+int curtime;
 int  I_GetTime (void)
 {
+#if 0 /* FS: Old linux time */
     struct timeval	tp;
     struct timezone	tzp;
     int			newtics;
@@ -269,6 +263,10 @@ int  I_GetTime (void)
 		basetime = tp.tv_sec;
     newtics = (tp.tv_sec-basetime)*TICRATE + tp.tv_usec*TICRATE/1000000;
     return newtics;
+#else
+	curtime = (int)(uclock()) / (int)(UCLOCKS_PER_SEC/TICRATE);
+	return curtime;
+#endif
 }
 
 void I_Quit (void)
@@ -282,7 +280,7 @@ void I_Quit (void)
     exit(0);
 }
 
-static int lastpress;
+int lastpress;
 static void TrapKey(void)
 {
 	keyboardque[kbdhead&(KBDQUESIZE-1)] = lastpress = dos_inportb(0x60);
@@ -457,28 +455,11 @@ void I_SetPalette(byte *palette)
 
 byte *pcscreen, *destscreen, *destview;
 
-
-/*
-==============
-=
-= I_Update
-=
-==============
-*/
-
 void I_Update (void)
 {
-//
-// blit screen to video
-//
+	// blit screen to video
 	dosmemput(screens[0],SCREENWIDTH*SCREENHEIGHT,0xA0000);
 }
-
-//--------------------------------------------------------------------------
-//
-// PROC I_InitGraphics
-//
-//--------------------------------------------------------------------------
 
 void I_InitGraphics(void)
 {
@@ -491,12 +472,6 @@ void I_InitGraphics(void)
 	I_SetPalette((byte *)W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
 	I_InitDiskFlash();
 }
-
-//--------------------------------------------------------------------------
-//
-// PROC I_ShutdownGraphics
-//
-//--------------------------------------------------------------------------
 
 void I_ShutdownGraphics(void)
 {
@@ -537,28 +512,11 @@ void I_ShutdownGraphics(void)
 		printf ("couldn't load endoom.\n");
 }
 
-//--------------------------------------------------------------------------
-//
-// PROC I_ReadScreen
-//
-// Reads the screen currently displayed into a linear buffer.
-//
-//--------------------------------------------------------------------------
-
 void I_ReadScreen(byte *scr)
 {
+	// Reads the screen currently displayed into a linear buffer.
 	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
 }
-
-/*
-====================
-=
-= I_InitNetwork
-=
-====================
-*/
-#define DOOMCOM_ID              0x12345678l
-extern  doomcom_t               *doomcom;
 
 void I_InitNetwork (void)
 {
@@ -567,9 +525,7 @@ void I_InitNetwork (void)
 	i = M_CheckParm ("-net");
 	if (!i)
 	{
-	//
-	// single player game
-	//
+		// single player game
 		doomcom = malloc (sizeof (*doomcom) );
 		if (!doomcom) I_Error("malloc() in I_InitNetwork() failed"); 
 		memset (doomcom, 0, sizeof(*doomcom) );
@@ -585,11 +541,11 @@ void I_InitNetwork (void)
 
 	netgame = true;
 	doomcom = (doomcom_t *)atoi(myargv[i+1]);
-//DEBUG
-doomcom->skill = startskill;
-doomcom->episode = startepisode;
-doomcom->map = startmap;
-doomcom->deathmatch = deathmatch;
+	//DEBUG
+	doomcom->skill = startskill;
+	doomcom->episode = startepisode;
+	doomcom->map = startmap;
+	doomcom->deathmatch = deathmatch;
 }
 
 static void I_StartupMouse (void)
@@ -597,7 +553,7 @@ static void I_StartupMouse (void)
 	if (M_CheckParm ("nomouse"))
 		return;
 
-// check for mouse
+	// check for mouse
 	regs.x.ax = 0;
 	dos_int86(0x33);
 	mouse_avail = regs.x.ax;
@@ -621,7 +577,7 @@ void I_Init (void)
 	DEH_printf("I_StartupMouse\n",1);
 	I_StartupMouse();
 	DEH_printf("I_StartupKeyboard\n",1);
-	dos_registerintr(9, TrapKey); /* FS: Setup KB here */
+	dos_registerintr(9, TrapKey);
 }
 
 void I_ShutdownKeyboard (void)
