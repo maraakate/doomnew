@@ -36,6 +36,7 @@ DOS = $(O)/am_map.o \
 	$(O)/i_net.o \
 	$(O)/i_djgpp.o \
 	$(O)/info.o \
+	$(O)/linear.o \
 	$(O)/m_argv.o \
 	$(O)/m_bbox.o \
 	$(O)/m_cheat.o \
@@ -85,15 +86,18 @@ DOS = $(O)/am_map.o \
 
 OBJECTS = $(DOS)
 
-.PHONY: clean
+.PHONY: clean copylinear
 
-all: doomnew
+all: copylinear doomnew
 
 doomnew: $(OBJECTS)
 	$(CC) $(OBJECTS) $(LDFLAGS) -lm -o $(EXE)
 
 clean:
 	rm -f $(O)/*.o
+
+copylinear:
+	cp -fv linear.o2c DOS/linear.o
 
 DO_AS=$(CC) -x assembler-with-cpp
 
