@@ -204,8 +204,6 @@ extern int	snd_SfxDevice; // current sfx card # (index to dmxCodes)
 extern int	snd_SBport, snd_SBirq, snd_SBdma;       // sound blaster variables
 extern int	snd_Mport;                              // midi variables
 
-int deh_apply_cheats; // FS
-int deh_internal; // FS
 int	dndebug; // FS
 
 default_t defaults[] =

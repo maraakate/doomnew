@@ -72,7 +72,8 @@ void DEH_snprintf(char *buffer, size_t len, char *fmt, ...);
 
 extern boolean deh_allow_long_strings;
 extern boolean deh_allow_long_cheats;
-int deh_apply_cheats;
+extern int deh_apply_cheats;
+extern int deh_internal;
 
 #endif /* #ifndef DEH_MAIN_H */
 
