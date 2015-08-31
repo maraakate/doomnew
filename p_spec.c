@@ -52,6 +52,8 @@ rcsid[] = "$Id: p_spec.c,v 1.6 1997/02/03 22:45:12 b1 Exp $";
 // Data.
 #include "sounds.h"
 
+#include "hu_stuff.h"
+
 //
 // Animating textures and planes
 // There is another anim_t used in wi_stuff, unrelated.

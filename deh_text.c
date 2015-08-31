@@ -36,7 +36,9 @@
 #include "deh_io.h"
 #include "deh_main.h"
 
+#ifdef __WATCOMC__
 #define vsnprintf _vsnprintf // FS: Watcom needs this
+#endif
 
 typedef struct 
 {

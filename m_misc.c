@@ -7,6 +7,9 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+#ifdef __DJGPP__
+#include <unistd.h>
+#endif
 
 #include "doomdef.h"
 #include "z_zone.h"
@@ -158,16 +161,16 @@ extern int	mouseSensitivity;
 extern int	showMessages;
 
 /* FS: Extended.cfg stuff */
-boolean headBob;
+int headBob;
 int	drawTime; /* FS: Draw Time on Automap */
-boolean	useIntGus; /* FS: Use internal GUS1*.WADs */
-boolean novert; /* FS: No vertical mouse movement */
-boolean noprecache;
-boolean noquitsound;
-boolean nowipe;
-boolean usePalFlash;
+int	useIntGus; /* FS: Use internal GUS1*.WADs */
+int novert; /* FS: No vertical mouse movement */
+int noprecache;
+int noquitsound;
+int nowipe;
+int usePalFlash;
 /* FS: For custom weapon binds */
-boolean	use_wpnbinds;
+int	use_wpnbinds;
 int	wpn_shotgun;
 int	wpn_chaingun;
 int	wpn_rocket;
@@ -201,8 +204,8 @@ extern int	snd_SfxDevice; // current sfx card # (index to dmxCodes)
 extern int	snd_SBport, snd_SBirq, snd_SBdma;       // sound blaster variables
 extern int	snd_Mport;                              // midi variables
 
-extern boolean deh_apply_cheats; // FS
-extern boolean deh_internal; // FS
+int deh_apply_cheats; // FS
+int deh_internal; // FS
 int	dndebug; // FS
 
 default_t defaults[] =
@@ -391,7 +394,7 @@ void M_LoadDefaults (void)
     FILE*	f;
     char	def[80];
     char	strparm[100];
-    char*	newstring;
+    char*	newstring = NULL;
     int		parm;
     boolean	isstring;
     
@@ -469,7 +472,7 @@ void M_LoadExtendedDefaults (void)
     FILE*	f;
     char	def[80];
     char	strparm[100];
-    char*	newstring;
+    char*	newstring = NULL;
     int		parm;
     boolean	isstring;
     

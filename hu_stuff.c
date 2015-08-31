@@ -567,7 +567,7 @@ void HU_SetupSecretsText(void)
 
 	HUlib_clearTextLine(&w_secret); // FS: Clear the old string
 
-	sprintf(secrets, "SECRETS FOUND: %i/%i\0", players[consoleplayer].secretcount, totalsecret);
+	sprintf(secrets, "SECRETS FOUND: %i/%i", players[consoleplayer].secretcount, totalsecret);
 
 	for (i = 0; i <= 24; i++) // FS: Add it all in...
 	{

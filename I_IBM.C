@@ -64,7 +64,7 @@ static byte *saved_background; // FS: From Chocolate Doom
 #define LOADING_DISK_W 16
 #define LOADING_DISK_H 16
 
-void dprintf (char *string, ...) // FS: For some verbose debugging when I need it
+void Con_DPrintf (char *string, ...) // FS: For some verbose debugging when I need it
 {
 	va_list		args;
 	char		*buffer;
@@ -615,6 +615,7 @@ void S_UpdateSounds(mobj_t *listener)
 		}
 	}
 }
+
 void S_Init(void)
 {
 	soundCurve = Z_Malloc(MAX_SND_DIST, PU_STATIC, NULL);
@@ -627,6 +628,7 @@ void S_Init(void)
 	I_SetMusicVolume(snd_MusicVolume);
 	S_SetMaxVolume(true);
 }
+
 void S_GetChannelInfo(SoundInfo_t *s)
 {
 	int i;
@@ -672,7 +674,7 @@ void S_SetMusicVolume(void)
 void S_ShutDown(void)
 {
 	extern int tsm_ID;
-	dprintf("S_ShutDown (Sound)()\n"); // FS: DEBUG
+	Con_DPrintf("S_ShutDown (Sound)()\n"); // FS: DEBUG
 
 	if(tsm_ID != -1)
 	{
@@ -1033,7 +1035,7 @@ void I_ShutdownGraphics(void)
 	int	i;
 	extern spritedef_t*	sprites;
 	
-	dprintf("I_ShutdownGraphics()\n"); // FS: DEBUG
+	Con_DPrintf("I_ShutdownGraphics()\n"); // FS: DEBUG
 	Z_Free(saved_background);
 	Z_Free(disk_image);
 	Z_Free(flattranslation);
@@ -1267,7 +1269,7 @@ void I_StartupKeyboard (void)
 
 void I_ShutdownKeyboard (void)
 {
-	dprintf("I_ShutdownKeyboard()\n"); // FS: DEBUG
+	Con_DPrintf("I_ShutdownKeyboard()\n"); // FS: DEBUG
 
 	if (oldkeyboardisr)
 		_dos_setvect (KEYBOARDINT, oldkeyboardisr);
@@ -1336,7 +1338,7 @@ void I_StartupMouse (void)
 
 void I_ShutdownMouse (void)
 {
-	dprintf("I_ShutdownMouse()\n"); // FS: DEBUG
+	Con_DPrintf("I_ShutdownMouse()\n"); // FS: DEBUG
 
 	if (!mousepresent)
 	  return;
@@ -1667,7 +1669,7 @@ void __interrupt __far IO_TimerISR (void)
 
 void IO_SetTimer0(int speed)
 {
-	dprintf("In IO_SetTimer0 with %i\n", speed);
+	Con_DPrintf("In IO_SetTimer0 with %i\n", speed);
 
 	if (speed > 0 && speed < 150)
 		I_Error ("INT_SetTimer0: %i is a bad value",speed);
@@ -1697,7 +1699,7 @@ void IO_StartupTimer (void)
 
 void IO_ShutdownTimer (void)
 {
-	dprintf("IO_ShutdownTimer()\n"); // FS: DEBUG
+	Con_DPrintf("IO_ShutdownTimer()\n"); // FS: DEBUG
 
 	if (oldtimerisr)
 	{

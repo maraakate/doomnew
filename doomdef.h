@@ -14,11 +14,11 @@
 // DOOM version
 enum { VERSION =  109 };
 
-#ifndef strcasecmp
+#ifdef __WATCOMC__
 #define strcasecmp strcmpi // FS
 #endif
 
-#ifndef strncasecmp
+#ifdef __WATCOMC__
 #define strncasecmp strnicmp // FS
 #endif
 
@@ -309,6 +309,6 @@ typedef struct
 } externdata_t;
 //#endif
 int NetGetPlayerCount(void); // FS
-void dprintf (char *string, ...); // FS
+void Con_DPrintf (char *string, ...); // FS
 
 #endif          // __DOOMDEF__

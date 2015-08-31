@@ -61,6 +61,7 @@ typedef struct
     int		size;
 } lumpinfo_t;
 
+#define WAD_LOAD_ERROR -1
 
 extern	void**		lumpcache;
 extern	lumpinfo_t*	lumpinfo;
@@ -68,6 +69,7 @@ extern	int		numlumps;
 
 void    W_InitMultipleFiles (char** filenames);
 void    W_Reload (void);
+void	W_AddFile (char *filename);
 
 int	W_CheckNumForName (char* name);
 int	W_GetNumForName (char* name);

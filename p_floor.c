@@ -498,6 +498,9 @@ EV_BuildStairs
 	    speed = FLOORSPEED*4;
 	    stairsize = 16*FRACUNIT;
 	    break;
+	    default:
+	    speed = stairsize = 0;
+	    break;
 	}
 	floor->speed = speed;
 	height = sec->floorheight + stairsize;

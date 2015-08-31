@@ -41,7 +41,7 @@ void I_StartupTimer (void)
 
 void I_ShutdownTimer (void)
 {
-	dprintf("I_ShutdownTimer()\n");
+	Con_DPrintf("I_ShutdownTimer()\n");
 
 	TSM_DelService(tsm_ID);
 	TSM_Remove();
@@ -443,7 +443,7 @@ void I_StartupSound (void)
 
 void I_ShutdownSound (void)
 {
-	dprintf("I_ShutdownSound()\n");
+	Con_DPrintf("I_ShutdownSound()\n");
 	S_FreeChannels();
 
 	DMX_DeInit();

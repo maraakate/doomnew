@@ -26,6 +26,8 @@
 //
 //-----------------------------------------------------------------------------
 
+#if 0 /* FS: TODO: Unfinished */
+
 #include <stdlib.h>
 #include <string.h>
 
@@ -546,7 +548,7 @@ void W_MergeFile(char *filename)
 
     // Load PWAD
 
-    if (W_AddFile(filename) == NULL)
+    if (W_AddFile(filename) == WAD_LOAD_ERROR)
         return;
 
     // iwad is at the start, pwad was appended to the end
@@ -605,7 +607,7 @@ void W_NWTMergeFile(char *filename, int flags)
 
     // Load PWAD
 
-    if (W_AddFile(filename) == NULL)
+    if (W_AddFile(filename) == WAD_LOAD_ERROR)
         return;
 
     // iwad is at the start, pwad was appended to the end
@@ -655,7 +657,7 @@ void W_NWTDashMerge(char *filename)
 
     wad_file = W_AddFile(filename);
 
-    if (wad_file == NULL)
+    if (wad_file == WAD_LOAD_ERROR)
     {
         return;
     }
@@ -693,3 +695,4 @@ void W_NWTDashMerge(char *filename)
     W_CloseFile(wad_file);
 }
 
+#endif

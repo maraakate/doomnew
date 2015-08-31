@@ -21,6 +21,7 @@
 #endif
 #include "p_inter.h"
 
+#include "hu_stuff.h"
 
 #define BONUSADD	6
 
@@ -32,6 +33,7 @@ int	clipammo[NUMAMMO] = {10, 4, 20, 1};
 
 extern boolean	coop;
 //extern vertex_t CardPoints[]; // FS: From Heretic, Show Keycard in Easy mode
+void P_GiveCardCoop (player_t* player, card_t card);
 
 //
 // GET STUFF
@@ -175,6 +177,8 @@ boolean P_GiveWeapon(player_t* player, weapontype_t weapon, boolean dropped)
 					break;
 				case wp_supershotgun:
 					player->message = DEH_String(GOTSHOTGUN2);
+					break;
+				default:
 					break;
 			}
 		}
@@ -788,10 +792,9 @@ void P_KillMobj( mobj_t* source, mobj_t* target )
 	mobjtype_t	item;
 	mobj_t*	mo;
 	int i, z; // FS: For Player Died message
-	player_t *player, *playermsg; // FS: For Player Died message
-	char buffer[30]; // FS: For Player Died message
-	int playnum; // FS: For Player Died message
-	
+	player_t *player; // FS: For Player Died message
+	int playnum = 5; // FS: For Player Died message
+
 	target->flags &= ~(MF_SHOOTABLE|MF_FLOAT|MF_SKULLFLY);
 
 	if (target->type != MT_SKULL)

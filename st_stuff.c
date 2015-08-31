@@ -36,6 +36,10 @@
 #include "dstrings.h"
 #include "sounds.h"
 
+#include "hu_stuff.h"
+
+void ST_DrawFullScreenStuff(void);
+
 //
 // STATUS BAR DATA
 //

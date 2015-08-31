@@ -2,12 +2,20 @@
 #include <io.h>
 #include <fcntl.h>
 #include <sys/stat.h>
+
+#ifdef __DJGPP__
+#include <unistd.h>
+#include <string.h>
+#include <ctype.h>
+#define strcmpi strcasecmp
+#endif
+
 #include "doomtype.h"
 #include "m_swap.h"
 #include "i_system.h"
 #include "z_zone.h"
 #include "w_wad.h"
-
+#include "i_video.h"
 
 //=============
 // GLOBALS

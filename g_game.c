@@ -187,7 +187,7 @@ mobj_t*		bodyque[BODYQUESIZE];
 int		bodyqueslot; 
  
 void*		statcopy;				// for statistics driver
-extern deh_skip_ga_victory; // FS
+extern boolean deh_skip_ga_victory; // FS
  
 int G_CmdChecksum (ticcmd_t* cmd) 
 { 
@@ -230,9 +230,11 @@ void G_BuildTiccmd (ticcmd_t* cmd)
     cmd->consistancy = 
         consistancy[consoleplayer][(maketic*ticdup)%BACKUPTICS]; 
 
+#ifdef __WATCOMC__
 	if(isCyberPresent) // FS: From Heretic
 		I_ReadCyberCmd(cmd);
- 
+#endif
+
     strafe = gamekeydown[key_strafe] || mousebuttons[mousebstrafe] || joybuttons[joybstrafe]; 
     speed = gamekeydown[key_speed] || joybuttons[joybspeed];
 
@@ -1532,7 +1534,6 @@ G_InitNew
   int		map ) 
 { 
     int             i; 
-	char	*skytexturename; // FS: For DEH
 
     if (paused) 
     { 

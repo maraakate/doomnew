@@ -30,6 +30,7 @@
 // Some global defines, that configure the game.
 #include "doomdef.h"
 
+#include "m_argv.h"
 #include "deh_main.h" /* FS: For DEH */
 #include "cfg_ext.h" /* FS: Extended.cfg */
 

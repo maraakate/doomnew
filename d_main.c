@@ -3,12 +3,14 @@
 #define	BGCOLOR		7
 #define	FGCOLOR		8
 
-#ifdef __WATCOMC__
 #include <dos.h>
 #include <io.h>
 #include <stdlib.h>
-#endif
 
+#ifdef __DJGPP__
+#include <unistd.h>
+#include <sys/stat.h>
+#endif
 
 #include "doomdef.h"
 #include "doomstat.h"
@@ -156,8 +158,9 @@ int 		eventtail;
 //
 void D_PostEvent (event_t* ev)
 {
+	int x = eventhead++; /* FS: Shut up DJGPP */
 	events[eventhead] = *ev;
-	eventhead = (++eventhead)&(MAXEVENTS-1);
+		eventhead = (x)&(MAXEVENTS-1);
 }
 
 
@@ -642,12 +645,9 @@ void IdentifyVersion (void)
 	char	doomuwad[10] = "doomu.wad";
 	char	doom2wad[10] = "doom2.wad";
 
-	char	doom2fwad[10] = "doom2f.wad";
 	char	plutoniawad[13] = "plutonia.wad";
 	char	tntwad[8] = "tnt.wad";
 	char	chexwad[9] = "chex.wad"; // FS: Chex Quest 1
-	char	chex2wad[10] = "chex2.wad"; // FS: Chex Quest 2
-	char	hacxwad[9] = "hacx.wad"; // FS: For HACX
 
 	sprintf(basedefault, "default.cfg");
 
@@ -950,12 +950,11 @@ void FindResponseFile (void)
 void D_DoomMain (void)
 {
 	int			 p;
-	int e;
-	int m;
 	char					file[256];
 	FILE *fp;
-	boolean devMap;
+#if 0
 	char *bannerbuffer; // FS
+#endif
 	int	lumpnum; // FS
 
 	FindResponseFile ();
@@ -1233,7 +1232,7 @@ void D_DoomMain (void)
 
 	if(modifiedgame) // FS: Look for an internal DEHacked file if it's a modified game.
 	{
-		extern boolean	deh_internal;
+		extern int	deh_internal;
 		if (deh_internal)
 		{
 			lumpnum = 0;

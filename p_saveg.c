@@ -621,7 +621,7 @@ enum
 	tc_glowold,
 	tc_endspecialsold
 
-} specials_e;
+} specialsold_e;
 
 void P_ArchiveSpecialsOld (void)
 {

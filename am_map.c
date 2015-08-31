@@ -292,6 +292,7 @@ static boolean stopped = true;
 
 extern boolean viewactive;
 //extern byte screens[][SCREENWIDTH*SCREENHEIGHT];
+void AM_drawKeys(void);
 
 
 
@@ -531,11 +532,13 @@ void AM_initVariables(void)
 				case MT_MISC8: // FS: Red
 					CardPoints[5].x = mo->x;
 					CardPoints[5].y = mo->y;
-					break;				
+					break;
 				case MT_MISC9: // FS: Blue
 					CardPoints[3].x = mo->x;
 					CardPoints[3].y = mo->y;
-					break;				
+					break;
+				default:
+					break;
 			}
 		}
 	}
@@ -842,7 +845,7 @@ void AM_doFollowPlayer(void)
 //
 void AM_updateLightLev(void)
 {
-	static nexttic = 0;
+	static int nexttic = 0;
 	//static int litelevels[] = { 0, 3, 5, 6, 6, 7, 7, 7 };
 	static int litelevels[] = { 0, 4, 7, 10, 12, 14, 15, 15 };
 	static int litelevelscnt = 0;
@@ -908,9 +911,9 @@ boolean AM_clipMline (mline_t* ml, fline_t* fl)
 		TOP	=8
 	};
 	
-	register	outcode1 = 0;
-	register	outcode2 = 0;
-	register	outside;
+	register	int outcode1 = 0;
+	register	int outcode2 = 0;
+	register	int outside;
 	
 	fpoint_t	tmp;
 	int			dx;
@@ -1038,7 +1041,7 @@ void AM_drawFline (fline_t* fl, int color)
 	register int ay;
 	register int d;
 	
-	static fuck = 0;
+	static int fuck = 0;
 
 	// For debugging only
 	if (	  fl->a.x < 0 || fl->a.x >= f_w
@@ -1373,7 +1376,7 @@ void AM_drawCrosshair(int color)
 }
 
 
-void AM_drawkeys(void)
+void AM_drawKeys(void)
 {
 	if(CardPoints[0].x != 0 || CardPoints[0].y != 0)
 	{

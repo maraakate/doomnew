@@ -45,7 +45,11 @@ rcsid[] = "$Id: m_bbox.c,v 1.1 1997/02/03 22:45:10 b1 Exp $";
 #endif
 #include "i_system.h"
 
-
+#ifdef __DJGPP__
+void I_InitSound() {}
+void I_ShutdownSound() {}
+void I_ShutdownMusic() {}
+#endif
 
 
 int	mb_used = 6;
@@ -123,6 +127,7 @@ void I_Quit (void)
     exit(0);
 }
 
+#ifndef __DJGPP__
 void I_WaitVBL(int count)
 {
 #ifdef SGI
@@ -135,6 +140,7 @@ void I_WaitVBL(int count)
 #endif
 #endif
 }
+#endif
 
 void I_BeginRead(void)
 {

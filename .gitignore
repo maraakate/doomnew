@@ -1,5 +1,6 @@
 # ignore all make dependency files
 *.obj
+*.o
 *.exe
 *.7z
 *.cfg

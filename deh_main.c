@@ -31,6 +31,7 @@
 #include "m_argv.h"
 #include "w_wad.h"
 
+#include "deh_main.h"
 #include "deh_defs.h"
 #include "deh_io.h"
 
@@ -69,11 +70,11 @@ boolean deh_allow_long_cheats = false;
 
 // If false, dehacked cheat replacements are ignored.
 
-boolean deh_apply_cheats = true;
+int deh_apply_cheats = true;
 
-boolean	deh_internal = true; // FS
+int	deh_internal = true; // FS
 
-boolean deh_skip_ga_victory = false; // FS: Skip ga_victory for custom games because it looks stupid!
+int deh_skip_ga_victory = false; // FS: Skip ga_victory for custom games because it looks stupid!
 //
 // List of section types:
 //

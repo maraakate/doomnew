@@ -94,11 +94,8 @@ byte*			dc_source;
 // just for profiling 
 int			dccount;
 
-/*
 // FS: Use linear.asm
 #ifndef __WATCOMC__
-#ifndef __i386
-#ifndef __m68k
 //
 // A column is a vertical slice/span from a wall texture that,
 //  given the DOOM style restrictions on the view orientation,
@@ -151,9 +148,6 @@ void R_DrawColumn (void)
     } while (count--); 
 } 
 #endif
-#endif
-#endif
-*/
 
 /*
 void R_DrawColumnLow (void) 
@@ -518,11 +512,8 @@ byte*			ds_source;
 // just for profiling
 int			dscount;
 
-/*
 // FS: Use linear.asm
 #ifndef __WATCOMC__
-#ifndef __i386
-#ifndef __m68k
 //
 // Draws the actual span.
 void R_DrawSpan (void) 
@@ -570,9 +561,6 @@ void R_DrawSpan (void)
     } while (count--); 
 } 
 #endif
-#endif
-#endif
-*/
 
 /*
 //
