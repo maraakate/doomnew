@@ -1733,19 +1733,18 @@ void I_Init (void)
 	if (i) 
 	{ 
 		doomcon = (doomcontrol_t *)atoi(myargv[i+1]); 
-                DEH_printf ("Using external control API\n"); 
+		DEH_printf ("Using external control API\n"); 
 	} 
 
-
-        DEH_printf("I_StartupDPMI\n",1);
+	DEH_printf("I_StartupDPMI\n",1);
 	I_StartupDPMI();
-        DEH_printf("I_StartupMouse\n",1);
+	DEH_printf("I_StartupMouse\n",1);
 	I_StartupMouse();
-        DEH_printf("I_StartupJoystick\n",1);
+	DEH_printf("I_StartupJoystick\n",1);
 	I_StartupJoystick();
-        DEH_printf("I_StartupKeyboard\n",1);
+	DEH_printf("I_StartupKeyboard\n",1);
 	I_StartupKeyboard();
-        DEH_printf("I_StartupSound\n",1);
+	DEH_printf("I_StartupSound\n",1);
 	S_Init(snd_SfxVolume,snd_MusicVolume); // FS
 }
 

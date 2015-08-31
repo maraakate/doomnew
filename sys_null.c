@@ -20,25 +20,21 @@
 #include "dosisms.h"
 #include "d_main.h"
 
+/* FS: Stubzz */
+void I_NetCmd (void){}
+void I_StartFrame (void){}
+void I_InitDiskFlash (void){}
+
+/* FS: FIXME */
 #define dos_inportb		inportb
 #define dos_inportw		inportw
 #define dos_outportb		outportb
 #define dos_outportw		outportw
 
-/*
-=============================================================================
-
-							CONSTANTS
-
-=============================================================================
-*/
-
 #define STATUS_REGISTER_1    0x3da
 
 #define PEL_WRITE_ADR   0x3c8
-#define PEL_READ_ADR    0x3c7
 #define PEL_DATA                0x3c9
-#define PEL_MASK                0x3c6
 
 static byte *disk_image = NULL; // FS: From Chocolate Doom
 static byte *saved_background; // FS: From Chocolate Doom
@@ -49,11 +45,10 @@ static byte *saved_background; // FS: From Chocolate Doom
 int grmode;
 boolean novideo; // if true, stay in text mode for debugging
 
-/* FS: Stubzz */
-void I_NetCmd (void){}
-//void I_StartTic (void){}
-void I_StartFrame (void){}
-void I_InitDiskFlash (void){}
+/* FS: Mouse */
+static boolean	mouse_avail;
+static boolean	mouseactive;
+static int		mouse_buttons;
 
 #define KBDQUESIZE 32
 byte keyboardque[KBDQUESIZE];
@@ -103,7 +98,30 @@ static void TrapKey(void)
 	dos_outportb(0x20,0x20);
 }
 
-void I_ReadMouse(void) {}
+void I_ReadMouse(void)
+{
+	event_t ev;
+
+//
+// mouse events
+//
+	if (!mouse_avail)
+		return;
+
+	ev.type = ev_mouse;
+
+	memset (&regs,0,sizeof(regs));
+	regs.x.ax = 3;                               // read buttons / position
+	dos_int86 (0x33);
+	ev.data1 = regs.x.bx;
+
+	regs.x.ax = 11;                              // read counters
+	dos_int86 (0x33);
+	ev.data2 = (short)regs.x.cx;
+	ev.data3 = -(short)regs.x.dx;
+
+	D_PostEvent (&ev);
+}
 
 #define SC_UPARROW              0x48
 #define SC_DOWNARROW    0x50
@@ -317,10 +335,6 @@ void I_ReadScreen(byte *scr)
 	dosmemput(screens[0],SCREENWIDTH*SCREENHEIGHT,0xA0000);
 }
 
-#define DOOMCOM_ID              0x12345678l
-
-extern  doomcom_t               *doomcom;
-
 /*
 ====================
 =
@@ -328,7 +342,8 @@ extern  doomcom_t               *doomcom;
 =
 ====================
 */
-
+#define DOOMCOM_ID              0x12345678l
+extern  doomcom_t               *doomcom;
 
 void I_InitNetwork (void)
 {
@@ -362,7 +377,34 @@ doomcom->map = startmap;
 doomcom->deathmatch = deathmatch;
 }
 
+static void I_StartupMouse (void)
+{
+	if (M_CheckParm ("nomouse"))
+		return;
+
+// check for mouse
+	regs.x.ax = 0;
+	dos_int86(0x33);
+	mouse_avail = regs.x.ax;
+	if (!mouse_avail)
+	{
+		DEH_printf ("No mouse found\n");
+		return;
+	}
+
+	mouse_buttons = regs.x.bx;
+	if (mouse_buttons > 3)
+		mouse_buttons = 3;
+	DEH_printf("%d-button mouse available\n", mouse_buttons);
+	mouseactive = true;
+}
+
 void I_Init (void)
 {
+	novideo = M_CheckParm ("novideo"); 
+
+	DEH_printf("I_StartupMouse\n",1);
+	I_StartupMouse();
+	DEH_printf("I_StartupKeyboard\n",1);
 	dos_registerintr(9, TrapKey); /* FS: Setup KB here */
 }
