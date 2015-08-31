@@ -158,9 +158,11 @@ int 		eventtail;
 //
 void D_PostEvent (event_t* ev)
 {
-	int x = eventhead++; /* FS: Shut up DJGPP */
+	int x;
+
 	events[eventhead] = *ev;
-		eventhead = (x)&(MAXEVENTS-1);
+	x = ++eventhead; /* FS: Shut up DJGPP */
+	eventhead = (x)&(MAXEVENTS-1);
 }
 
 

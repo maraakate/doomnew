@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Werror -O2 -fno-strict-aliasing -fomit-frame-pointer
+CFLAGS = -Wall -O2 -fno-strict-aliasing -fomit-frame-pointer
 CPPFLAGS =
 LDFLAGS =
 EXE = doom_dj.exe
@@ -25,6 +25,7 @@ DOS = $(O)/am_map.o \
 	$(O)/deh_wpn.o \
 	$(O)/doomdef.o \
 	$(O)/doomstat.o \
+	$(O)/dos_v2.o \
 	$(O)/dstrings.o \
 	$(O)/f_finale.o \
 	$(O)/f_wipe.o \

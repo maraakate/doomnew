@@ -215,7 +215,7 @@ default_t defaults[] =
     {"music_volume",&snd_MusicVolume, 8},
     {"show_messages",&showMessages, 1},
     
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 #define SC_UPARROW              0x48
 #define SC_DOWNARROW            0x50
 #define SC_LEFTARROW            0x4b
@@ -329,7 +329,7 @@ void M_SaveDefaults (void)
     for (i=0 ; i<numdefaults ; i++)
     {
 
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 		if (defaults[i].scantranslate)
 			defaults[i].location = &defaults[i].untranslated;
 #endif
@@ -361,7 +361,7 @@ void M_SaveExtendedDefaults (void)
     for (i=0 ; i<numextendeddefaults ; i++)
     {
 
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 		if (extendeddefaults[i].scantranslate)
 			extendeddefaults[i].location = &extendeddefaults[i].untranslated;
 #endif
@@ -451,7 +451,7 @@ void M_LoadDefaults (void)
 	fclose (f);
     }
 
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 	for(i = 0; i < numdefaults; i++)
 	{
 		if(defaults[i].scantranslate)
@@ -517,7 +517,7 @@ void M_LoadExtendedDefaults (void)
 		fclose (f);
 	}
 
-#ifdef __WATCOMC__
+#if defined(__WATCOMC__) || defined(__DJGPP__)
 	for(i = 0; i < numextendeddefaults; i++)
 	{
 		if(extendeddefaults[i].scantranslate)

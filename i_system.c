@@ -105,6 +105,7 @@ int  I_GetTime (void)
 
 
 
+#ifndef __DJGPP__
 //
 // I_Init
 //
@@ -113,6 +114,7 @@ void I_Init (void)
     I_InitSound();
     //  I_InitGraphics();
 }
+#endif
 
 //
 // I_Quit
@@ -144,10 +146,12 @@ void I_WaitVBL(int count)
 
 void I_BeginRead(void)
 {
+	I_Update();
 }
 
 void I_EndRead(void)
 {
+	I_Update();
 }
 
 byte*	I_AllocLow(int length)
