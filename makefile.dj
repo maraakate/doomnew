@@ -34,7 +34,7 @@ DOS = $(O)/am_map.o \
 	$(O)/hu_stuff.o \
 	$(O)/i_main.o \
 	$(O)/i_net.o \
-	$(O)/i_system.o \
+	$(O)/i_djgpp.o \
 	$(O)/info.o \
 	$(O)/m_argv.o \
 	$(O)/m_bbox.o \
@@ -73,7 +73,6 @@ DOS = $(O)/am_map.o \
 	$(O)/r_sky.o \
 	$(O)/r_things.o \
 	$(O)/snd_null.o \
-	$(O)/sys_null.o \
 	$(O)/sounds.o \
 	$(O)/st_lib.o \
 	$(O)/st_stuff.o \

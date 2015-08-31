@@ -3,10 +3,14 @@
 #include <dos.h>
 #include <stdio.h>
 #include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/time.h>
+#include <unistd.h>
 
+#include "i_system.h"
 #include "i_net.h"
 #include "d_net.h"
-#include "i_system.h"
 #include "doomstat.h"
 #include "z_zone.h"
 #include "v_video.h"
@@ -19,13 +23,20 @@
 #include "w_wad.h"
 #include "dosisms.h"
 #include "d_main.h"
+#include "g_game.h"
+#include "m_misc.h"
 
 /* FS: Stubzz */
 void I_NetCmd (void){}
 void I_StartFrame (void){}
-void I_InitDiskFlash (void){}
+void I_InitSound(void) {}
+void I_ShutdownSound(void) {}
+void I_ShutdownMusic(void) {}
 
+/* FS: Prototypes */
 void I_ShutdownKeyboard (void);
+void I_Update (void);
+void I_ShutdownGraphics(void);
 
 /* FS: FIXME */
 #define dos_inportb		inportb
@@ -43,7 +54,7 @@ static byte *saved_background; // FS: From Chocolate Doom
 #define LOADING_DISK_W 16
 #define LOADING_DISK_H 16
 
-
+int	mb_used = 6;
 int grmode;
 boolean novideo; // if true, stay in text mode for debugging
 
@@ -89,6 +100,187 @@ byte        scantokey[128] =
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0         // 7
 					};
+
+void
+I_Tactile
+( int	on,
+  int	off,
+  int	total )
+{
+  // UNUSED.
+  on = off = total = 0;
+}
+
+ticcmd_t	emptycmd;
+ticcmd_t*	I_BaseTiccmd(void)
+{
+    return &emptycmd;
+}
+
+
+int  I_GetHeapSize (void)
+{
+    return mb_used*1024*1024;
+}
+
+byte* I_ZoneBase (int*	size)
+{
+    *size = mb_used*1024*1024;
+    return (byte *) malloc (*size);
+}
+
+void I_InitDiskFlash (void)
+{
+    patch_t *disk;
+    char *disk_name;
+    int y;
+    int xoffset = SCREENWIDTH - LOADING_DISK_W;
+    int yoffset = SCREENHEIGHT - LOADING_DISK_H;
+
+    if (M_CheckParm("-cdrom") > 0)
+        disk_name = DEH_String("STCDROM");
+    else
+        disk_name = DEH_String("STDISK");
+
+    disk = W_CacheLumpName(disk_name, PU_STATIC);
+
+    // Draw the disk to the screen:
+
+    V_DrawPatch(SCREENWIDTH - LOADING_DISK_W,
+                SCREENHEIGHT - LOADING_DISK_H,
+                0, disk);
+
+    disk_image = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+    saved_background = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+
+    for (y=0; y<LOADING_DISK_H; ++y) 
+    {
+        memcpy(disk_image + LOADING_DISK_W * y,
+               screens[0] + SCREENWIDTH * (y + yoffset) + xoffset,
+               LOADING_DISK_W);
+    }
+
+    Z_ChangeTag(disk, PU_CACHE);
+
+}
+
+// draw disk icon
+void I_BeginRead (void)
+{
+    byte *screenloc = screens[0]
+                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
+                    + (SCREENWIDTH - LOADING_DISK_W);
+    int y;
+
+    if (!grmode || disk_image == NULL)
+        return;
+
+    // save background and copy the disk image in
+
+    for (y=0; y<LOADING_DISK_H; ++y)
+    {
+        memcpy(saved_background + y * LOADING_DISK_W,
+               screenloc,
+               LOADING_DISK_W);
+        memcpy(screenloc,
+               disk_image + y * LOADING_DISK_W,
+               LOADING_DISK_W);
+
+        screenloc += SCREENWIDTH;
+    }
+	I_Update();
+}
+
+// erase disk icon
+void I_EndRead (void)
+{
+    byte *screenloc = screens[0]
+                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
+                    + (SCREENWIDTH - LOADING_DISK_W);
+    int y;
+
+    if (!grmode || disk_image == NULL)
+        return;
+
+    // save background and copy the disk image in
+
+    for (y=0; y<LOADING_DISK_H; ++y)
+    {
+        memcpy(screenloc,
+               saved_background + y * LOADING_DISK_W,
+               LOADING_DISK_W);
+
+        screenloc += SCREENWIDTH;
+    }
+	I_Update();
+}
+
+byte*	I_AllocLow(int length)
+{
+    byte*	mem;
+        
+    mem = (byte *)malloc (length);
+    memset (mem,0,length);
+    return mem;
+}
+
+
+//
+// I_Error
+//
+extern boolean demorecording;
+
+void I_Error (char *error, ...)
+{
+    va_list	argptr;
+
+    // Message first.
+    va_start (argptr,error);
+    fprintf (stderr, "Error: ");
+    vfprintf (stderr,error,argptr);
+    fprintf (stderr, "\n");
+    va_end (argptr);
+
+    fflush( stderr );
+
+    // Shutdown. Here might be other errors.
+    if (demorecording)
+		G_CheckDemoStatus();
+
+    D_QuitNetGame ();
+    I_ShutdownGraphics();
+    
+    exit(-1);
+}
+
+//
+// I_GetTime
+// returns time in 1/70th second tics
+//
+int  I_GetTime (void)
+{
+    struct timeval	tp;
+    struct timezone	tzp;
+    int			newtics;
+    static int		basetime=0;
+  
+    gettimeofday(&tp, &tzp);
+    if (!basetime)
+		basetime = tp.tv_sec;
+    newtics = (tp.tv_sec-basetime)*TICRATE + tp.tv_usec*TICRATE/1000000;
+    return newtics;
+}
+
+void I_Quit (void)
+{
+    D_QuitNetGame ();
+    I_ShutdownSound();
+    I_ShutdownMusic();
+    M_SaveDefaults ();
+    I_ShutdownGraphics();
+	I_ShutdownKeyboard();
+    exit(0);
+}
 
 static int lastpress;
 static void TrapKey(void)
@@ -317,11 +509,12 @@ void I_ShutdownGraphics(void)
 	if (d)
 		memcpy (screen, d, sizeof(screen));
 
-	I_ShutdownKeyboard(); /* FS: FIXME all I_system.c crud go to sys_null.c */
+	Con_DPrintf("I_ShutdownGraphics()\n");
 
-	Con_DPrintf("I_ShutdownGraphics()\n"); // FS: DEBUG
-//	Z_Free(saved_background);
-//	Z_Free(disk_image);
+	if(saved_background)
+		Z_Free(saved_background);
+	if(disk_image)
+		Z_Free(disk_image);
 	Z_Free(flattranslation);
 	Z_Free(sprites);
 
@@ -354,7 +547,7 @@ void I_ShutdownGraphics(void)
 
 void I_ReadScreen(byte *scr)
 {
-	dosmemput(screens[0],SCREENWIDTH*SCREENHEIGHT,0xA0000);
+	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
 }
 
 /*
