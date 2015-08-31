@@ -25,6 +25,8 @@ void I_NetCmd (void){}
 void I_StartFrame (void){}
 void I_InitDiskFlash (void){}
 
+void I_ShutdownKeyboard (void);
+
 /* FS: FIXME */
 #define dos_inportb		inportb
 #define dos_inportw		inportw
@@ -307,19 +309,39 @@ void I_InitGraphics(void)
 void I_ShutdownGraphics(void)
 {
 	__dpmi_regs regs;
+	byte    screen[80*25*2];
+	byte    *d;
 	extern spritedef_t*	sprites;
-	
+
+	d = (byte *)W_CacheLumpName(DEH_String("ENDOOM"), PU_CACHE);
+	if (d)
+		memcpy (screen, d, sizeof(screen));
+
+	I_ShutdownKeyboard(); /* FS: FIXME all I_system.c crud go to sys_null.c */
+
 	Con_DPrintf("I_ShutdownGraphics()\n"); // FS: DEBUG
-	Z_Free(saved_background);
-	Z_Free(disk_image);
+//	Z_Free(saved_background);
+//	Z_Free(disk_image);
 	Z_Free(flattranslation);
 	Z_Free(sprites);
-	
-	if(*(byte *)0x449 == 0x13) // don't reset mode if it didn't get set
+
+	// set text mode
+	regs.x.ax = 3;
+	__dpmi_int(0x10, &regs);
+
+	if (d)
 	{
-		regs.x.ax = 3;
-		__dpmi_int(0x10, &regs);
+		memcpy ((void *)real2ptr(0xb8000), screen,80*25*2);
+
+	// set text pos
+		regs.x.ax = 0x0200;
+		regs.h.bh = 0;
+		regs.h.dl = 0;
+		regs.h.dh = 23;
+		dos_int86 (0x10);
 	}
+	else
+		printf ("couldn't load endoom.\n");
 }
 
 //--------------------------------------------------------------------------
@@ -407,4 +429,9 @@ void I_Init (void)
 	I_StartupMouse();
 	DEH_printf("I_StartupKeyboard\n",1);
 	dos_registerintr(9, TrapKey); /* FS: Setup KB here */
+}
+
+void I_ShutdownKeyboard (void)
+{
+	dos_restoreintr(9);
 }
