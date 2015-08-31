@@ -1,7 +1,7 @@
 CC = gcc
-CFLAGS = -Wall -O2 -fno-strict-aliasing -fomit-frame-pointer
+CFLAGS = -Wall -O2 -fno-strict-aliasing -fomit-frame-pointer -Idjgpp\inc
 CPPFLAGS =
-LDFLAGS =
+LDFLAGS = -Ldjgpp -ldmx_dj
 EXE = doom_dj.exe
 
 # subdirectory for objects
@@ -34,6 +34,7 @@ DOS = $(O)/am_map.o \
 	$(O)/hu_stuff.o \
 	$(O)/i_main.o \
 	$(O)/i_net.o \
+	$(O)/i_sound.o \
 	$(O)/i_djgpp.o \
 	$(O)/info.o \
 	$(O)/m_argv.o \
