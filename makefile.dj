@@ -1,8 +1,14 @@
 CC = gcc
-CFLAGS = -Wall -O2 -fno-strict-aliasing -fomit-frame-pointer
+CFLAGS=
 CPPFLAGS =
 LDFLAGS =
 EXE = doom_dj.exe
+
+ifeq ($(DEBUG),1)
+CFLAGS = -g -Wall -O0 -fno-strict-aliasing -fomit-frame-pointer
+else
+CFLAGS = -Wall -O2 -DNORANGECHECKING -fno-strict-aliasing -fomit-frame-pointer
+endif
 
 # subdirectory for objects
 O=dos

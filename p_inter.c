@@ -950,6 +950,13 @@ void P_DamageMobj ( mobj_t* target, mobj_t* inflictor, mobj_t* source, int damag
 	}
 
 	player = target->player;
+
+	if (!inflictor && !source) /* FS: From self-damage stuff.  Causes a gpf in DJGPP if actually NULL */
+	{
+		inflictor = target;
+		source = target;
+	}
+
 	if (player && gameskill == sk_baby)
 		damage >>= 1; 	// take half damage in trainer mode
 
