@@ -2,11 +2,11 @@
 #include <io.h>
 #include <fcntl.h>
 #include <sys/stat.h>
-
-#ifdef __DJGPP__
 #include <unistd.h>
 #include <string.h>
 #include <ctype.h>
+
+#ifdef __DJGPP__
 #define strcmpi strcasecmp
 #endif
 

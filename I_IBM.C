@@ -19,6 +19,9 @@
 #include "v_video.h"
 #include "d_event.h"
 #include "doomdef.h"
+#include "s_sound.h"
+#include "m_misc.h"
+#include "d_main.h"
 #include "oldnew.h" // FS: For toggling old code
 
 // Macros
@@ -52,8 +55,15 @@ typedef struct
 
 extern  dpmiregs_t      dpmiregs;
 
+void DPMIInt (int i);
+
+void I_WaitVBL(int vbls);
 void I_ReadMouse (void);
+void I_JoystickEvents (void);
 void I_InitDiskFlash (void);
+int I_ReadJoystick (void);
+
+extern void I_StartupCyberMan (void);
 
 extern  int     usemouse, usejoystick;
 
@@ -1317,7 +1327,7 @@ void I_StartupMouse (void)
 
 	if (I_ResetMouse () != 0xffff)
 	{
-                DEH_printf ("Mouse: not present\n",0);
+		DEH_printf ("Mouse: not present\n",0);
 		return;
 	}
 	DEH_printf ("Mouse: detected\n"); // FS: DEH

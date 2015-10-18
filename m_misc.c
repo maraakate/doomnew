@@ -7,6 +7,10 @@
 #include <stdlib.h>
 #include <ctype.h>
 
+#ifdef __WATCOMC__
+#include <io.h>
+#endif
+
 #ifdef __DJGPP__
 #include <unistd.h>
 #endif

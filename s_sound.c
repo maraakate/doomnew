@@ -5,6 +5,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef __WATCOMC__
+#include <dpmiapi.h>
+#endif
+
 #include "i_system.h"
 #include "i_sound.h"
 #include "sounds.h"
@@ -18,6 +22,7 @@
 #include "p_local.h"
 
 #include "doomstat.h"
+#include "m_misc.h"
 
 #include "oldnew.h" // FS
 

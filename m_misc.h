@@ -51,6 +51,8 @@ void M_SaveDefaults (void);
 void M_LoadExtendedDefaults(void); // FS: For EXTEND.CFG
 void M_SaveExtendedDefaults(void); // FS: For EXTEND.CFG
 
+void mprintf (char *string); /* FS: From OG Doom */
+
 int
 M_DrawText
 ( int		x,

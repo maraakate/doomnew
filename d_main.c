@@ -9,10 +9,16 @@
 #include <stdlib.h>
 #endif
 
+#ifdef __WATCOMC__
+#include <direct.h>
+#define doom_mkdir(x,y) mkdir(x)
+#endif
+
 #ifdef __DJGPP__
 #include <dpmi.h>
 #include <unistd.h>
 #include <sys/stat.h>
+#define doom_mkdir(x,y) mkdir(x, y)
 #endif
 
 #include "doomdef.h"
@@ -117,7 +123,6 @@ void D_CheckNetGame (void);
 void D_ProcessEvents (void);
 void G_BuildTiccmd (ticcmd_t* cmd);
 void D_DoAdvanceDemo (void);
-void mprintf(char *string); // FS: From OG Doom
 
 #ifdef __WATCOMC__ /* FS: From Heretic */
 void CleanExit(void)
@@ -1179,7 +1184,7 @@ void D_DoomMain (void)
 	if (M_CheckParm("-cdrom"))
 	{
 		printf(D_CDROM);
-		mkdir("c:\\doomdata",0);
+		doom_mkdir("c:\\doomdata",0);
 		strcpy (basedefault,"c:/doomdata/default.cfg");
 	}
 

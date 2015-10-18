@@ -1,15 +1,19 @@
 // I_SOUND.C
 
+#include <stdlib.h>
 #include <stdio.h>
 #include "doomdata.h"
-#include "dmx.h"
-#include "sounds.h"
-#include "i_sound.h"
-#include "z_zone.h"
-#include "w_wad.h"
-#include "m_argv.h"
-#include "gus.h" /* FS: Internal GUS*.WADs */
 #include "doomstat.h"
+#include "dmx.h"
+#include "gus.h" /* FS: Internal GUS*.WADs */
+#include "i_sound.h"
+#include "i_system.h"
+#include "m_argv.h"
+#include "m_misc.h"
+#include "s_sound.h"
+#include "sounds.h"
+#include "w_wad.h"
+#include "z_zone.h"
 
 extern GameMode_t	gamemode;
 

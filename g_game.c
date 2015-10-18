@@ -45,9 +45,13 @@
 
 #include "g_game.h"
 
+#ifdef __WATCOMC__
+extern int	isCyberPresent; // FS: From Heretic
+extern void I_ReadCyberCmd (ticcmd_t *cmd);
+#endif
+
 #define SAVEGAMESIZE    0x100000 // FS: Was 0x2c000
 #define SAVESTRINGSIZE  256 // FS: Was 24
-
 
 
 boolean	G_CheckDemoStatus (void); 
@@ -207,7 +211,6 @@ int G_CmdChecksum (ticcmd_t* cmd)
 // or reads it from the demo buffer. 
 // If recording a demo, write it out 
 // 
-extern int	isCyberPresent; // FS: From Heretic
 extern void P_ArchiveSpecialsOld (void);
 extern void P_UnArchiveSpecialsOld (void);
 
