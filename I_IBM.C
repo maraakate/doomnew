@@ -1068,20 +1068,27 @@ void I_InitGraphics(void)
 
 void I_ShutdownGraphics(void)
 {
-        int     i;
-        extern spritedef_t*     sprites;
+    int     i;
+	extern spritedef_t*     sprites;
         
-        Con_DPrintf("I_ShutdownGraphics()\n"); // FS: DEBUG
-        Z_Free(saved_background);
-        Z_Free(disk_image);
-        Z_Free(flattranslation);
-        Z_Free(sprites);
-        
-        if(*(byte *)0x449 == 0x13) // don't reset mode if it didn't get set
-        {
-                regs.w.ax = 3;
-                int386(0x10, &regs, &regs); // back to text mode
-        }
+	Con_DPrintf("I_ShutdownGraphics()\n"); // FS: DEBUG
+	Z_Free(saved_background);
+	Z_Free(disk_image);
+	Z_Free(flattranslation);
+	Z_Free(sprites);
+
+	SVRDosSetMode(SVR_320_200);
+	SVRDosSetRegistration(FALSE);
+	SVRDosExit();
+	pcscreen = destscreen = (byte *)0xa0000;
+	regs.w.ax = 0x13;
+	int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
+
+	if(*(byte *)0x449 == 0x13) // don't reset mode if it didn't get set
+	{
+		regs.w.ax = 3;
+		int386(0x10, &regs, &regs); // back to text mode
+	}
 }
 
 //--------------------------------------------------------------------------

@@ -934,9 +934,19 @@ void R_RenderPlayerView (player_t* player)
     // Check for new console commands.
     NetUpdate ();				
 
-	I_Update();
+//	I_Update();
+
+    // Clear buffers.
+    R_ClearClipSegs ();
+    R_ClearDrawSegs ();
+    R_ClearPlanes ();
+    R_ClearSprites ();
 
 	R_SetupFrame2(player);
+    R_RenderBSPNode (numnodes-1);
+    R_DrawPlanes ();
+    R_DrawMasked ();
+#if 0
     // Clear buffers.
     R_ClearClipSegs ();
     R_ClearDrawSegs ();
@@ -947,19 +957,17 @@ void R_RenderPlayerView (player_t* player)
     NetUpdate ();
 
     // The head node is the last node output.
-    R_RenderBSPNode (numnodes-1);
     
     // Check for new console commands.
     NetUpdate ();
     
-    R_DrawPlanes ();
     
     // Check for new console commands.
     NetUpdate ();
     
-    R_DrawMasked ();
 
     // Check for new console commands.
     NetUpdate ();
+#endif
 	I_Update();
 }

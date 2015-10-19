@@ -220,7 +220,7 @@ V_DrawPatch
 	    column = (column_t *)(  (byte *)column + column->length 
 				    + 4 ); 
 	} 
-    }			 
+    }
 } 
  
 //
