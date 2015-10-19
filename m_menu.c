@@ -1328,6 +1328,7 @@ void M_WriteText (int x, int y, char* string)
 #define KEY_END         (0x80+0x4f)
 
 extern int vrdist, vrangle;
+extern boolean usevrgoggles;
 
 //
 // M_Responder
@@ -1501,25 +1502,41 @@ boolean M_Responder (event_t* ev)
 		switch(ch)
 		{
 			case KEY_INS:
-					vrdist = vrdist + 1000;
-					sprintf(tempstring,"VR Eye Distance Increased: %d\n", vrdist);
+				if(usevrgoggles)
+				{
+					vrdist = FixedMul(vrdist, 72090);//vrdist + 72090;
+					if(vrdist >295000)
+						vrdist = 29500;
+					sprintf(tempstring,"VR Eye Distance Increased: %1.1f\n", ((float)vrdist/(float)65536));
 					HU_SetMessage(&players[consoleplayer], tempstring,true);
-					break;
+				}
+				break;
 			case KEY_DEL:
-					vrdist = vrdist - 1000;
-					sprintf(tempstring,"VR Eye Distance Decreased: %d\n", vrdist);
+				if(usevrgoggles)
+				{
+					vrdist = FixedMul(vrdist, 59758);//vrdist - 59578;
+					if (vrdist<20000)
+						vrdist=20000;
+					sprintf(tempstring,"VR Eye Distance Decreased: %1.1f\n", ((float)vrdist/(float)65536));
 					HU_SetMessage(&players[consoleplayer], tempstring,true);
-					break;
+				}
+				break;
 			case KEY_PGUP:
+				if(usevrgoggles)
+				{
 					vrangle = vrangle + 1;
 					sprintf(tempstring,"VR Eye Angle Increased: %d\n", vrangle);
 					HU_SetMessage(&players[consoleplayer], tempstring,true);
-					break;
+				}
+				break;
 			case KEY_PGDN:
+				if(usevrgoggles)
+				{
 					vrangle = vrangle - 1;
 					sprintf(tempstring,"VR Eye Angle Distance: %d\n", vrangle);
 					HU_SetMessage(&players[consoleplayer], tempstring,true);
-					break;
+				}
+				break;
 
 			case KEY_MINUS:         // Screen size down
 				if (automapactive || chat_on)

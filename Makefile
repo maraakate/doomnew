@@ -23,8 +23,8 @@
 #
 # --------------------------------------------------------------------------
 
-#CCOPTS = $(EXTERNOPT) /omaxet /zp1 /4s /ei /j /zq /i=dmx
-CCOPTS = /d2 /odam /zp1 /4s /ei /j /zq /i=dmx
+CCOPTS = $(EXTERNOPT) /omaxet /zp1 /4s /ei /j /zq /i=dmx
+#CCOPTS = /d2 /odam /zp1 /4s /ei /j /zq /i=dmx
 
 LOCOBJS = &
  i_ibm_a.obj &

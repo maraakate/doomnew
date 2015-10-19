@@ -23,11 +23,6 @@
 //
 //-----------------------------------------------------------------------------
 
-
-static const char rcsid[] = "$Id: r_main.c,v 1.5 1997/02/03 22:45:12 b1 Exp $";
-
-
-
 #include <stdlib.h>
 
 #include "doomdef.h"
@@ -817,8 +812,8 @@ R_PointInSubsector
 #define DEFAULTVRDIST  157286
 #define DEFAULTVRANGLE 4
 
-
 extern int vrangle, vrdist;
+extern boolean usevrgoggles;
 
 //
 // R_SetupFrame
@@ -826,14 +821,49 @@ extern int vrangle, vrdist;
 void R_SetupFrame (player_t* player)
 {		
     int		i;
+
+    viewplayer = player;
+	viewx = player->mo->x;
+    viewy = player->mo->y;
+    viewangle = player->mo->angle + viewangleoffset;
+    extralight = player->extralight;
+
+    viewz = player->viewz;
+    
+    viewsin = finesine[viewangle>>ANGLETOFINESHIFT];
+    viewcos = finecosine[viewangle>>ANGLETOFINESHIFT];
+	
+    sscount = 0;
+	
+    if (player->fixedcolormap)
+    {
+	fixedcolormap =
+	    colormaps
+	    + player->fixedcolormap*256*sizeof(lighttable_t);
+	
+	walllights = scalelightfixed;
+
+	for (i=0 ; i<MAXLIGHTSCALE ; i++)
+	    scalelightfixed[i] = fixedcolormap;
+    }
+    else
+	fixedcolormap = 0;
+		
+    framecount++;
+    validcount++;
+}
+
+void R_SetupFrame_VRLeft (player_t* player)
+{		
+    int		i;
     int		calcangle;
 
 	calcangle = (vrangle*vrdist);
 
     viewplayer = player;
-	viewx = player->mo->x+vrdist;
-    viewy = player->mo->y+vrdist;
-    viewangle = player->mo->angle + viewangleoffset+calcangle;
+	viewx = player->mo->x-vrdist;
+    viewy = player->mo->y-vrdist;
+    viewangle = player->mo->angle + viewangleoffset-calcangle;
     extralight = player->extralight;
 
     viewz = player->viewz;
@@ -862,7 +892,7 @@ void R_SetupFrame (player_t* player)
 	SVRDosSetImage(LEFT,0,0,320,200,screens[0]);
 }
 
-void R_SetupFrame2 (player_t* player)
+void R_SetupFrame_VRRight (player_t* player)
 {		
     int		i;
     int		calcangle;
@@ -870,9 +900,9 @@ void R_SetupFrame2 (player_t* player)
 	calcangle = (vrangle*vrdist);
     
     viewplayer = player;
-    viewx = player->mo->x-vrdist;
-    viewy = player->mo->y-vrdist;
-    viewangle = player->mo->angle + viewangleoffset-calcangle;
+    viewx = player->mo->x+vrdist;
+    viewy = player->mo->y+vrdist;
+    viewangle = player->mo->angle + viewangleoffset+calcangle;
     extralight = player->extralight;
 
     viewz = player->viewz;
@@ -907,67 +937,62 @@ void R_SetupFrame2 (player_t* player)
 //
 void R_RenderPlayerView (player_t* player)
 {	
-    R_SetupFrame (player);
+	if(usevrgoggles)
+		R_SetupFrame_VRLeft(player);
+	else
+		R_SetupFrame (player);
 
-    // Clear buffers.
-    R_ClearClipSegs ();
-    R_ClearDrawSegs ();
-    R_ClearPlanes ();
-    R_ClearSprites ();
+	// Clear buffers.
+	R_ClearClipSegs ();
+	R_ClearDrawSegs ();
+	R_ClearPlanes ();
+	R_ClearSprites ();
     
-    // check for new console commands.
-    NetUpdate ();
+	// check for new console commands.
+	NetUpdate ();
 
-    // The head node is the last node output.
-    R_RenderBSPNode (numnodes-1);
+	// The head node is the last node output.
+	R_RenderBSPNode (numnodes-1);
     
-    // Check for new console commands.
-    NetUpdate ();
+	// Check for new console commands.
+	NetUpdate ();
     
-    R_DrawPlanes ();
+	R_DrawPlanes ();
     
-    // Check for new console commands.
-    NetUpdate ();
-    
-    R_DrawMasked ();
+	// Check for new console commands.
+	NetUpdate ();
 
-    // Check for new console commands.
-    NetUpdate ();				
+	R_DrawMasked ();
 
-//	I_Update();
+	// Check for new console commands.
+	NetUpdate ();
 
-    // Clear buffers.
-    R_ClearClipSegs ();
-    R_ClearDrawSegs ();
-    R_ClearPlanes ();
-    R_ClearSprites ();
+	if(usevrgoggles)
+	{
+		R_SetupFrame_VRRight(player);
+		// Clear buffers.
+		R_ClearClipSegs ();
+		R_ClearDrawSegs ();
+		R_ClearPlanes ();
+		R_ClearSprites ();
 
-	R_SetupFrame2(player);
-    R_RenderBSPNode (numnodes-1);
-    R_DrawPlanes ();
-    R_DrawMasked ();
-#if 0
-    // Clear buffers.
-    R_ClearClipSegs ();
-    R_ClearDrawSegs ();
-    R_ClearPlanes ();
-    R_ClearSprites ();
-    
-    // check for new console commands.
-    NetUpdate ();
+		// check for new console commands.
+		NetUpdate ();
 
-    // The head node is the last node output.
-    
-    // Check for new console commands.
-    NetUpdate ();
-    
-    
-    // Check for new console commands.
-    NetUpdate ();
-    
+		// The head node is the last node output.
+		R_RenderBSPNode (numnodes-1);
 
-    // Check for new console commands.
-    NetUpdate ();
-#endif
-	I_Update();
+		// Check for new console commands.
+		NetUpdate ();
+
+		R_DrawPlanes ();
+
+		// Check for new console commands.
+		NetUpdate ();
+
+		R_DrawMasked ();
+
+		// Check for new console commands.
+		NetUpdate ();
+	}
 }

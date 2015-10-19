@@ -89,6 +89,7 @@ boolean	singletics = false; // debug flag to cancel adaptiveness
 //extern  int	musicVolume;
 
 extern boolean	inhelpscreens;
+extern boolean	usevrgoggles;
 
 skill_t	startskill;
 int	startepisode;
@@ -349,7 +350,8 @@ void D_Display (void)
 	{
 		if (fullscreen) // FS: Full screen new school
 			ST_Drawer (viewheight == 200, redrawsbar );
-//		I_Update ();			  // page flip or blit buffer
+		if(!usevrgoggles)
+			I_Update ();			  // page flip or blit buffer
 		return;
 	}
 
@@ -372,7 +374,8 @@ void D_Display (void)
 			done = wipe_ScreenWipe(wipe_Melt, 0, 0, SCREENWIDTH, SCREENHEIGHT, tics);
 			//I_UpdateNoBlit ();	// FS: Not needed.
 			M_Drawer ();							// menu is drawn even on top of wipes
-//			I_Update ();					  // page flip or blit buffer
+			if(!usevrgoggles)
+				I_Update ();					  // page flip or blit buffer
 		}
 		while (!done);
 	}

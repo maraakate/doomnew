@@ -67,7 +67,7 @@ int I_ReadJoystick (void);
 
 int I_ReadJoystick (void)
 {
-        return 0;
+	return 0;
 }
 
 extern void I_StartupCyberMan (void);
@@ -83,24 +83,24 @@ static byte *saved_background; // FS: From Chocolate Doom
 
 void Con_DPrintf (char *string, ...) // FS: For some verbose debugging when I need it
 {
-        va_list         args;
-        char            *buffer;
-        extern int      dndebug;
-        FILE            *f;
+	va_list         args;
+	char            *buffer;
+	extern int      dndebug;
+	FILE            *f;
 
-        if(!dndebug) // FS: Not using this
-                return;
+	if(!dndebug) // FS: Not using this
+		return;
 
-        va_start(args, string);
-        f = fopen("dndebug.txt", "a+");
+	va_start(args, string);
+	f = fopen("dndebug.txt", "a+");
 
-        if(f)
-        {
-                vsprintf(buffer,string,args);
-                fputs(buffer, f);
-                fclose(f);
-        }
-        va_end(args);
+	if(f)
+	{
+		vsprintf(buffer,string,args);
+		fputs(buffer, f);
+		fclose(f);
+	}
+	va_end(args);
 }
 
 /*
@@ -133,572 +133,17 @@ extern int startmap;
 
 int AmbChan;
 
-#ifdef OLDSOUND
-void S_Start(void)
-{
-        int i;
-
-        S_StartSong((gameepisode-1)*9 + gamemap-1, true);
-
-        //stop all sounds
-        for(i=0; i < snd_Channels; i++)
-        {
-                if(channel[i].handle)
-                {
-                        S_StopSound(channel[i].mo);
-                }
-        }
-        memset(channel, 0, 8*sizeof(channel_t));
-}
-void S_StartMusic(int m_id)
-{
-    S_StartSong(m_id, false);
-}
-
-void S_ChangeMusic(int song, boolean loop)
-{
-        char namebuf[10];
-
-        if(song == mus_song)
-        { // don't replay an old song
-                return;
-        }
-        if(rs)
-        {
-                I_StopSong(rs);
-                I_UnRegisterSong(rs);
-                Z_ChangeTag(lumpcache[mus_lumpnum], PU_CACHE);
-                #ifdef __WATCOMC__
-                        _dpmi_unlockregion(mus_sndptr, lumpinfo[mus_lumpnum].size);
-                #endif
-        }
-        if(song < mus_e1m1 || song > NUMMUSIC)
-        {
-                return;
-        }
-        sprintf(namebuf, "d_%s",S_music[song].name);
-        mus_lumpnum = W_GetNumForName(namebuf);
-        mus_sndptr = W_CacheLumpNum(mus_lumpnum, PU_MUSIC);
-        #ifdef __WATCOMC__
-                _dpmi_lockregion(mus_sndptr, lumpinfo[mus_lumpnum].size);
-        #endif
-        rs = I_RegisterSong(mus_sndptr);
-        I_PlaySong(rs, loop); //'true' denotes endless looping.
-        mus_song = song;
-}
-
-void S_StartSong(int song, boolean loop)
-{
-        char namebuf[10];
-
-        if(song == mus_song)
-        { // don't replay an old song
-                return;
-        }
-        if(rs)
-        {
-                I_StopSong(rs);
-                I_UnRegisterSong(rs);
-                Z_ChangeTag(lumpcache[mus_lumpnum], PU_CACHE);
-                #ifdef __WATCOMC__
-                        _dpmi_unlockregion(mus_sndptr, lumpinfo[mus_lumpnum].size);
-                #endif
-        }
-        if(song < mus_e1m1 || song > NUMMUSIC)
-        {
-                return;
-        }
-        sprintf(namebuf, "d_%s",S_music[song].name);
-        mus_lumpnum = W_GetNumForName(namebuf);
-        mus_sndptr = W_CacheLumpNum(mus_lumpnum, PU_MUSIC);
-        #ifdef __WATCOMC__
-                _dpmi_lockregion(mus_sndptr, lumpinfo[mus_lumpnum].size);
-        #endif
-        rs = I_RegisterSong(mus_sndptr);
-        I_PlaySong(rs, loop); //'true' denotes endless looping.
-        mus_song = song;
-}
-void S_StartSound(mobj_t *origin, int sound_id)
-{
-        int dist, vol;
-        int i;
-        int sound;
-        int priority;
-        int sep;
-        int angle;
-        int absx;
-        int absy;
-
-        static int sndcount = 0;
-        int chan;
-
-        printf("Sound_id: %i\n", sound_id);
-
-//        if(sound_id==0 || snd_MaxVolume == 0)
-//                return;
-        snd_MaxVolume = 15; // FS
-      if(origin == NULL)
-        {
-                origin = players[consoleplayer].mo;
-        }
-        printf("In Start Sound\n");
-// calculate the distance before other stuff so that we can throw out
-// sounds that are beyond the hearing range.
-        absx = abs(origin->x-players[consoleplayer].mo->x);
-        absy = abs(origin->y-players[consoleplayer].mo->y);
-        dist = absx+absy-(absx > absy ? absy>>1 : absx>>1);
-        dist >>= FRACBITS;
-//  dist = P_AproxDistance(origin->x-viewx, origin->y-viewy)>>FRACBITS;
-
-        if(dist >= MAX_SND_DIST)
-        {
-//      dist = MAX_SND_DIST - 1;
-          return; //sound is beyond the hearing range...
-        }
-        if(dist < 0)
-        {
-                dist = 0;
-        }
-        priority = S_sfx[sound_id].priority;
-        priority *= (10 - (dist/160));
-        if(!S_StopSoundID(sound_id, priority))
-        {
-                return; // other sounds have greater priority
-        }
-        for(i=0; i<snd_Channels; i++)
-        {
-                if(origin->player)
-                {
-                        i = snd_Channels;
-                        break; // let the player have more than one sound.
-                }
-                if(origin == channel[i].mo)
-                { // only allow other mobjs one sound
-                        S_StopSound(channel[i].mo);
-                        break;
-                }
-        }
-        if(i >= snd_Channels)
-        {
-                for(i=0; i<snd_Channels; i++)
-                {
-                        if(channel[i].mo == NULL)
-                        {
-                                break;
-                        }
-                }
-                if(i >= snd_Channels)
-                {
-                        //look for a lower priority sound to replace.
-                        sndcount++;
-                        if(sndcount >= snd_Channels)
-                        {
-                                sndcount = 0;
-                        }
-                        for(chan=0; chan < snd_Channels; chan++)
-                        {
-                                i = (sndcount+chan)%snd_Channels;
-                                if(priority >= channel[i].priority)
-                                {
-                                        chan = -1; //denote that sound should be replaced.
-                                        break;
-                                }
-                        }
-                        if(chan != -1)
-                        {
-                                return; //no free channels.
-                        }
-                        else //replace the lower priority sound.
-                        {
-                                if(channel[i].handle)
-                                {
-                                        if(I_SoundIsPlaying(channel[i].handle))
-                                        {
-                                                I_StopSound(channel[i].handle);
-                                        }
-                                        if(S_sfx[channel[i].sound_id].usefulness > 0)
-                                        {
-                                                S_sfx[channel[i].sound_id].usefulness--;
-                                        }
-
-                                        if(AmbChan == i)
-                                        {
-                                                AmbChan = -1;
-                                        }
-                                }
-                        }
-                }
-        }
-        if(S_sfx[sound_id].lumpnum == 0)
-        {
-                S_sfx[sound_id].lumpnum = I_GetSfxLumpNum(&S_sfx[sound_id]);
-        }
-        if(S_sfx[sound_id].snd_ptr == NULL)
-        {
-                S_sfx[sound_id].snd_ptr = W_CacheLumpNum(S_sfx[sound_id].lumpnum,
-                        PU_SOUND);
-                #ifdef __WATCOMC__
-                _dpmi_lockregion(S_sfx[sound_id].snd_ptr,
-                        lumpinfo[S_sfx[sound_id].lumpnum].size);
-                #endif
-        }
-
-        // calculate the volume based upon the distance from the sound origin.
-//      vol = (snd_MaxVolume*16 + dist*(-snd_MaxVolume*16)/MAX_SND_DIST)>>9;
-        vol = soundCurve[dist];
-
-        if(origin == players[consoleplayer].mo)
-        {
-                sep = 128;
-        }
-        else
-        {
-                angle = R_PointToAngle2(players[consoleplayer].mo->x,
-                        players[consoleplayer].mo->y, channel[i].mo->x, channel[i].mo->y);
-                angle = (angle-viewangle)>>24;
-                sep = angle*2-128;
-                if(sep < 64)
-                        sep = -sep;
-                if(sep > 192)
-                        sep = 512-sep;
-        }
-
-        channel[i].pitch = (byte)(127+(M_Random()&7)-(M_Random()&7));
-        channel[i].handle = I_StartSound(sound_id, S_sfx[sound_id].snd_ptr, vol, sep, channel[i].pitch, 0);
-        channel[i].mo = origin;
-        channel[i].sound_id = sound_id;
-        channel[i].priority = priority;
-        printf("Channel: %i\n", i);
-        if(S_sfx[sound_id].usefulness == -1)
-        {
-                S_sfx[sound_id].usefulness = 1;
-        }
-        else
-        {
-                S_sfx[sound_id].usefulness++;
-        }
-}
-
-void S_StartSoundAtVolume(mobj_t *origin, int sound_id, int volume)
-{
-        int dist;
-        int i;
-        int sep;
-
-        static int sndcount;
-        int chan;
-        snd_MaxVolume = 15; //FS
-        volume = 15;            // FS
-        if(sound_id == 0 || snd_MaxVolume == 0)
-                return;
-        if(origin == NULL)
-        {
-                origin = players[consoleplayer].mo;
-        }
-
-        if(volume == 0)
-        {
-                return;
-        }
-        volume = (volume*(snd_MaxVolume+1)*8)>>7;
-
-// no priority checking, as ambient sounds would be the LOWEST.
-        for(i=0; i<snd_Channels; i++)
-        {
-                if(channel[i].mo == NULL)
-                {
-                        break;
-                }
-        }
-        if(i >= snd_Channels)
-        {
-                return;
-        }
-        if(S_sfx[sound_id].lumpnum == 0)
-        {
-                S_sfx[sound_id].lumpnum = I_GetSfxLumpNum(&S_sfx[sound_id]);
-        }
-        if(S_sfx[sound_id].snd_ptr == NULL)
-        {
-                S_sfx[sound_id].snd_ptr = W_CacheLumpNum(S_sfx[sound_id].lumpnum,
-                        PU_SOUND);
-                #ifdef __WATCOMC__
-                _dpmi_lockregion(S_sfx[sound_id].snd_ptr,
-                        lumpinfo[S_sfx[sound_id].lumpnum].size);
-                #endif
-        }
-        channel[i].pitch = (byte)(127-(M_Random()&3)+(M_Random()&3));
-        channel[i].handle = I_StartSound(sound_id, S_sfx[sound_id].snd_ptr, volume, 128, channel[i].pitch, 0);
-        channel[i].mo = origin;
-        channel[i].sound_id = sound_id;
-        channel[i].priority = 1; //super low priority.
-        if(S_sfx[sound_id].usefulness == -1)
-        {
-                S_sfx[sound_id].usefulness = 1;
-        }
-        else
-        {
-                S_sfx[sound_id].usefulness++;
-        }
-}
-
-boolean S_StopSoundID(int sound_id, int priority)
-{
-        int i;
-        int lp; //least priority
-        int found;
-
-        if(S_sfx[sound_id].numchannels == -1)
-        {
-                return(true);
-        }
-        lp = -1; //denote the argument sound_id
-        found = 0;
-        for(i=0; i<snd_Channels; i++)
-        {
-                if(channel[i].sound_id == sound_id && channel[i].mo)
-                {
-                        found++; //found one.  Now, should we replace it??
-                        if(priority >= channel[i].priority)
-                        { // if we're gonna kill one, then this'll be it
-                                lp = i;
-                                priority = channel[i].priority;
-                        }
-                }
-        }
-        if(found < S_sfx[sound_id].numchannels)
-        {
-                return(true);
-        }
-        else if(lp == -1)
-        {
-                return(false); // don't replace any sounds
-        }
-        if(channel[lp].handle)
-        {
-                if(I_SoundIsPlaying(channel[lp].handle))
-                {
-                        I_StopSound(channel[lp].handle);
-                }
-                if(S_sfx[channel[i].sound_id].usefulness > 0)
-                {
-                        S_sfx[channel[i].sound_id].usefulness--;
-                }
-                channel[lp].mo = NULL;
-        }
-        return(true);
-}
-
-void S_StopSound(mobj_t *origin)
-{
-        int i;
-
-        for(i=0;i<snd_Channels;i++)
-        {
-                if(channel[i].mo == origin)
-                {
-                        I_StopSound(channel[i].handle);
-                        if(S_sfx[channel[i].sound_id].usefulness > 0)
-                        {
-                                S_sfx[channel[i].sound_id].usefulness--;
-                        }
-                        channel[i].handle = 0;
-                        channel[i].mo = NULL;
-                        if(AmbChan == i)
-                        {
-                                AmbChan = -1;
-                        }
-                }
-        }
-}
-
-void S_SoundLink(mobj_t *oldactor, mobj_t *newactor)
-{
-        int i;
-
-        for(i=0;i<snd_Channels;i++)
-        {
-                if(channel[i].mo == oldactor)
-                        channel[i].mo = newactor;
-        }
-}
-
-void S_PauseSound(void)
-{
-        I_PauseSong(rs);
-}
-
-void S_ResumeSound(void)
-{
-        I_ResumeSong(rs);
-}
-
-static int nextcleanup;
-
-void S_UpdateSounds(mobj_t *listener)
-{
-        int i, dist, vol;
-        int angle;
-        int sep;
-        int priority;
-        int absx;
-        int absy;
-
-        listener = players[consoleplayer].mo;
-        if(snd_MaxVolume == 0)
-        {
-                return;
-        }
-        if(nextcleanup < gametic)
-        {
-                for(i=0; i < NUMSFX; i++)
-                {
-                        if(S_sfx[i].usefulness == 0 && S_sfx[i].snd_ptr)
-                        {
-                                if(lumpcache[S_sfx[i].lumpnum])
-                                {
-                                        if(((memblock_t *)((byte *)(lumpcache[S_sfx[i].lumpnum])-
-                                                sizeof(memblock_t)))->id == 0x1d4a11)
-                                        { // taken directly from the Z_ChangeTag macro
-                                                Z_ChangeTag2(lumpcache[S_sfx[i].lumpnum], PU_CACHE);
-                                                #ifdef __WATCOMC__
-                                                        _dpmi_unlockregion(S_sfx[i].snd_ptr, lumpinfo[S_sfx[i].lumpnum].size);
-                                                #endif
-                                        }
-                                }
-                                S_sfx[i].usefulness = -1;
-                                S_sfx[i].snd_ptr = NULL;
-                        }
-                }
-                nextcleanup = gametic+35; //CLEANUP DEBUG cleans every second
-        }
-        for(i=0;i<snd_Channels;i++)
-        {
-                if(!channel[i].handle || S_sfx[channel[i].sound_id].usefulness == -1)
-                {
-                        continue;
-                }
-                if(!I_SoundIsPlaying(channel[i].handle))
-                {
-                        if(S_sfx[channel[i].sound_id].usefulness > 0)
-                        {
-                                S_sfx[channel[i].sound_id].usefulness--;
-                        }
-                        channel[i].handle = 0;
-                        channel[i].mo = NULL;
-                        channel[i].sound_id = 0;
-                        if(AmbChan == i)
-                        {
-                                AmbChan = -1;
-                        }
-                }
-                if(channel[i].mo == NULL || channel[i].sound_id == 0
-                        || channel[i].mo == players[consoleplayer].mo)
-                {
-                        continue;
-                }
-                else
-                {
-                        absx = abs(channel[i].mo->x-players[consoleplayer].mo->x);
-                        absy = abs(channel[i].mo->y-players[consoleplayer].mo->y);
-                        dist = absx+absy-(absx > absy ? absy>>1 : absx>>1);
-                        dist >>= FRACBITS;
-//          dist = P_AproxDistance(channel[i].mo->x-listener->x, channel[i].mo->y-listener->y)>>FRACBITS;
-
-                        if(dist >= MAX_SND_DIST)
-                        {
-                                S_StopSound(channel[i].mo);
-                                continue;
-                        }
-                        if(dist < 0)
-                                dist = 0;
-
-// calculate the volume based upon the distance from the sound origin.
-//          vol = (*((byte *)W_CacheLumpName("SNDCURVE", PU_CACHE)+dist)*(snd_MaxVolume*8))>>7;
-                        vol = soundCurve[dist];
-
-                        angle = R_PointToAngle2(players[consoleplayer].mo->x,
-                                players[consoleplayer].mo->y, channel[i].mo->x, channel[i].mo->y);
-                        angle = (angle-viewangle)>>24;
-                        sep = angle*2-128;
-                        if(sep < 64)
-                                sep = -sep;
-                        if(sep > 192)
-                                sep = 512-sep;
-                        I_UpdateSoundParams(channel[i].handle, vol, sep, channel[i].pitch);
-                        priority = S_sfx[channel[i].sound_id].priority;
-                        priority *= (10 - (dist>>8));
-                        channel[i].priority = priority;
-                }
-        }
-}
-
-void S_Init(void)
-{
-        soundCurve = Z_Malloc(MAX_SND_DIST, PU_STATIC, NULL);
-        I_StartupSound();
-        if(snd_Channels > 8) // FS: FIX THIS
-        {
-                snd_Channels = 8;
-        }
-        I_SetChannels(snd_Channels);
-        I_SetMusicVolume(snd_MusicVolume);
-        S_SetMaxVolume(true);
-}
-
-void S_GetChannelInfo(SoundInfo_t *s)
-{
-        int i;
-        ChanInfo_t *c;
-
-        s->channelCount = snd_Channels;
-        s->musicVolume = snd_MusicVolume;
-        s->soundVolume = snd_MaxVolume;
-        for(i = 0; i < snd_Channels; i++)
-        {
-                c = &s->chan[i];
-                c->id = channel[i].sound_id;
-                c->priority = channel[i].priority;
-                c->name = S_sfx[c->id].name;
-                c->mo = channel[i].mo;
-                c->distance = P_AproxDistance(c->mo->x-viewx, c->mo->y-viewy)
-                        >>FRACBITS;
-        }
-}
-
-void S_SetMaxVolume(boolean fullprocess)
-{
-        return;
-}
-
-static boolean musicPaused;
-void S_SetMusicVolume(void)
-{
-        I_SetMusicVolume(snd_MusicVolume);
-        if(snd_MusicVolume == 0)
-        {
-                I_PauseSong(rs);
-                musicPaused = true;
-        }
-        else if(musicPaused)
-        {
-                musicPaused = false;
-                I_ResumeSong(rs);
-        }
-}
-#endif
-
 void S_ShutDown(void)
 {
-        extern int tsm_ID;
-        Con_DPrintf("S_ShutDown (Sound)()\n"); // FS: DEBUG
+	extern int tsm_ID;
+	Con_DPrintf("S_ShutDown (Sound)()\n"); // FS: DEBUG
 
-        if(tsm_ID != -1)
-        {
-                I_StopSong(rs);
-                I_UnRegisterSong(rs);
-                I_ShutdownSound();
-        }
+	if(tsm_ID != -1)
+	{
+		I_StopSong(rs);
+		I_UnRegisterSong(rs);
+		I_ShutdownSound();
+	}
 }
 
 /*
@@ -860,23 +305,23 @@ byte        scantokey[128] =
 //
 typedef struct 
 { 
-        int                     intnum;                 // doom will call this interrupt 
-        ticcmd_t        ticcmd;                 // then the driver will fill in this structure 
+	int			intnum;                 // doom will call this interrupt 
+	ticcmd_t	ticcmd;                 // then the driver will fill in this structure 
 } doomcontrol_t; 
  
  
-ticcmd_t        emptycmd; 
+ticcmd_t emptycmd; 
  
-doomcontrol_t   *doomcon; 
+doomcontrol_t *doomcon; 
  
  
 ticcmd_t *I_BaseTiccmd (void) 
 { 
-        if (!doomcon) 
-                return &emptycmd; 
+	if (!doomcon) 
+		return &emptycmd; 
  
-        DPMIInt (doomcon->intnum); 
-        return &doomcon->ticcmd; 
+	DPMIInt (doomcon->intnum); 
+	return &doomcon->ticcmd; 
 } 
 // FUNC I_GetTime
 //
@@ -886,48 +331,11 @@ ticcmd_t *I_BaseTiccmd (void)
 
 int I_GetTime (void)
 {
-
 #ifdef NOTIMER
-        ticcount++;
+	ticcount++;
 #endif
-        return ticcount; 
+	return ticcount; 
 } 
-
-//--------------------------------------------------------------------------
-//
-// PROC I_ColorBorder
-//
-//--------------------------------------------------------------------------
-
-void I_ColorBorder(void)
-{
-        int i;
-
-        I_WaitVBL(1);
-        _outbyte(PEL_WRITE_ADR, 0);
-        for(i = 0; i < 3; i++)
-        {
-                _outbyte(PEL_DATA, 63);
-        }
-}
-
-//--------------------------------------------------------------------------
-//
-// PROC I_UnColorBorder
-//
-//--------------------------------------------------------------------------
-
-void I_UnColorBorder(void)
-{
-        int i;
-
-        I_WaitVBL(1);
-        _outbyte(PEL_WRITE_ADR, 0);
-        for(i = 0; i < 3; i++)
-        {
-                _outbyte(PEL_DATA, 0);
-        }
-}
 
 /*
 ============================================================================
@@ -945,33 +353,33 @@ void I_UnColorBorder(void)
 
 void I_WaitVBL(int vbls)
 {
-        int i;
-        int old;
-        int stat;
+	int i;
+	int old;
+	int stat;
 
-        if(novideo)
-        {
-                return;
-        }
-        while(vbls--)
-        {
-                do
-                {
-                        stat = inp(STATUS_REGISTER_1);
-                        if(stat&8)
-                        {
-                                break;
-                        }
-                } while(1);
-                do
-                {
-                        stat = inp(STATUS_REGISTER_1);
-                        if((stat&8) == 0)
-                        {
-                                break;
-                        }
-                } while(1);
-        }
+	if(novideo)
+	{
+		return;
+	}
+	while(vbls--)
+	{
+		do
+		{
+			stat = inp(STATUS_REGISTER_1);
+			if(stat&8)
+			{
+				break;
+			}
+		} while(1);
+		do
+		{
+			stat = inp(STATUS_REGISTER_1);
+			if((stat&8) == 0)
+			{
+				break;
+			}
+		} while(1);
+	}
 }
 
 //--------------------------------------------------------------------------
@@ -984,18 +392,18 @@ void I_WaitVBL(int vbls)
 
 void I_SetPalette(byte *palette)
 {
-       int i;
+	int i;
 
-        if(novideo)
-        {
-                return;
-        }
-        I_WaitVBL(1);
-        _outbyte(PEL_WRITE_ADR, 0);
-        for(i = 0; i < 768; i++)
-        {
-                _outbyte(PEL_DATA, (gammatable[usegamma][*palette++])>>2);
-        }
+	if(novideo)
+	{
+		return;
+	}
+	I_WaitVBL(1);
+	_outbyte(PEL_WRITE_ADR, 0);
+	for(i = 0; i < 768; i++)
+	{
+		_outbyte(PEL_DATA, (gammatable[usegamma][*palette++])>>2);
+	}
 }
 
 /*
@@ -1007,7 +415,7 @@ void I_SetPalette(byte *palette)
 */
 
 byte *pcscreen, *destscreen, *destview;
-
+boolean usevrgoggles = false;
 
 /*
 ==============
@@ -1036,19 +444,16 @@ void I_Update (void)
 int vrdist = 157286;
 int vrangle = 4;
 
-void I_InitGraphics(void)
+void I_InitVRGoggles (void)
 {
-	int i;
+	if (!M_CheckParm("-simuleyes"))
+	{
+		usevrgoggles = false;
+		return;
+	}
 
-	//      grmode = 1; // FS: Now in CFG
-//      pcscreen = destscreen = (byte *)0xa0000;
-	pcscreen = destscreen = (byte *)0xa0000;
-	regs.w.ax = 0x13;
-	int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
-
-	I_SetPalette(W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
-
-	pcscreen = destscreen = (byte *)malloc(SCREENHEIGHT*SCREENWIDTH);//(byte *)0xa0000;
+	usevrgoggles = true;
+	pcscreen = destscreen = (byte *)malloc(SCREENHEIGHT*SCREENWIDTH);
 	SVRDosInit();
 	SVRDosSetMode(SVR_320_200_X);
 	SVRDosSetBlackCode(0);
@@ -1056,8 +461,20 @@ void I_InitGraphics(void)
 	SVRDosSetRegistration(TRUE);
 	SVRDosSetImage(LEFT,0,0,320,200,pcscreen);
 	SVRDosSetImage(RIGHT,0,0,320,200,pcscreen);
+}
 
+void I_InitGraphics(void)
+{
+	int i;
+
+	//      grmode = 1; // FS: Now in CFG
+	pcscreen = destscreen = (byte *)0xa0000;
+	regs.w.ax = 0x13;
+	int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
+	I_SetPalette(W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
 	I_InitDiskFlash();
+	
+	I_InitVRGoggles();
 }
 
 //--------------------------------------------------------------------------
@@ -1077,12 +494,15 @@ void I_ShutdownGraphics(void)
 	Z_Free(flattranslation);
 	Z_Free(sprites);
 
-	SVRDosSetMode(SVR_320_200);
-	SVRDosSetRegistration(FALSE);
-	SVRDosExit();
-	pcscreen = destscreen = (byte *)0xa0000;
-	regs.w.ax = 0x13;
-	int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
+	if(usevrgoggles)
+	{
+		SVRDosSetMode(SVR_320_200);
+		SVRDosSetRegistration(FALSE);
+		SVRDosExit();
+		pcscreen = destscreen = (byte *)0xa0000;
+		regs.w.ax = 0x13;
+		int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
+	}
 
 	if(*(byte *)0x449 == 0x13) // don't reset mode if it didn't get set
 	{
@@ -1222,8 +642,8 @@ void   I_ReadKeys (void)
 
 void I_StartFrame (void)
 {
-        I_JoystickEvents ();
-        I_ReadExternDriver();
+	I_JoystickEvents ();
+	I_ReadExternDriver();
 }
 
 /*
@@ -1233,15 +653,6 @@ void I_StartFrame (void)
 
 ============================================================================
 */
-
-void I_ColorBlack (int r, int g, int b)
-{
-_outbyte (PEL_WRITE_ADR,0);
-_outbyte(PEL_DATA,r);
-_outbyte(PEL_DATA,g);
-_outbyte(PEL_DATA,b);
-}
-
 
 /*
 ================
@@ -1253,8 +664,8 @@ _outbyte(PEL_DATA,b);
 
 int I_TimerISR (void)
 {
-        ticcount++;
-        return 0;
+	ticcount++;
+	return 0;
 }
 
 /*
@@ -1281,12 +692,12 @@ void __interrupt I_KeyboardISR (void)
 {
 // Get the scan code
 
-        keyboardque[kbdhead&(KBDQUESIZE-1)] = lastpress = _inbyte(0x60);
-        kbdhead++;
+	keyboardque[kbdhead&(KBDQUESIZE-1)] = lastpress = _inbyte(0x60);
+	kbdhead++;
 
 // acknowledge the interrupt
 
-        _outbyte(0x20,0x20);
+	_outbyte(0x20,0x20);
 }
 
 
@@ -1302,8 +713,8 @@ void __interrupt I_KeyboardISR (void)
 void I_StartupKeyboard (void)
 {
 #ifndef NOKBD
-        oldkeyboardisr = _dos_getvect(KEYBOARDINT);
-        _dos_setvect (0x8000 | KEYBOARDINT, I_KeyboardISR);
+	oldkeyboardisr = _dos_getvect(KEYBOARDINT);
+	_dos_setvect (0x8000 | KEYBOARDINT, I_KeyboardISR);
 #endif
 
 //I_ReadKeys ();
@@ -1312,11 +723,11 @@ void I_StartupKeyboard (void)
 
 void I_ShutdownKeyboard (void)
 {
-        Con_DPrintf("I_ShutdownKeyboard()\n"); // FS: DEBUG
+	Con_DPrintf("I_ShutdownKeyboard()\n"); // FS: DEBUG
 
-        if (oldkeyboardisr)
-                _dos_setvect (KEYBOARDINT, oldkeyboardisr);
-        *(short *)0x41c = *(short *)0x41a;      // clear bios key buffer
+	if (oldkeyboardisr)
+		_dos_setvect (KEYBOARDINT, oldkeyboardisr);
+	*(short *)0x41c = *(short *)0x41a;      // clear bios key buffer
 }
 
 
@@ -1332,9 +743,9 @@ void I_ShutdownKeyboard (void)
 
 int I_ResetMouse (void)
 {
-        regs.w.ax = 0;                  // reset
-        int386 (0x33, &regs, &regs);
-        return regs.w.ax;
+	regs.w.ax = 0;                  // reset
+	int386 (0x33, &regs, &regs);
+	return regs.w.ax;
 }
 
 
@@ -1354,20 +765,20 @@ void I_StartupMouse (void)
    //
    // General mouse detection
    //
-        mousepresent = 0;
-        if ( M_CheckParm ("-nomouse") || !usemouse )
-                return;
+	mousepresent = 0;
+	if ( M_CheckParm ("-nomouse") || !usemouse )
+		return;
 
-        if (I_ResetMouse () != 0xffff)
-        {
-                DEH_printf ("Mouse: not present\n",0);
-                return;
-        }
-        DEH_printf ("Mouse: detected\n"); // FS: DEH
+	if (I_ResetMouse () != 0xffff)
+	{
+		DEH_printf ("Mouse: not present\n",0);
+		return;
+	}
+	DEH_printf ("Mouse: detected\n"); // FS: DEH
 
-        mousepresent = 1;
+	mousepresent = 1;
 
-        I_StartupCyberMan(); // FS: From Heretic
+	I_StartupCyberMan(); // FS: From Heretic
 }
 
 
@@ -1381,12 +792,12 @@ void I_StartupMouse (void)
 
 void I_ShutdownMouse (void)
 {
-        Con_DPrintf("I_ShutdownMouse()\n"); // FS: DEBUG
+	Con_DPrintf("I_ShutdownMouse()\n"); // FS: DEBUG
 
-        if (!mousepresent)
-          return;
+	if (!mousepresent)
+		return;
 
-        I_ResetMouse ();
+	I_ResetMouse ();
 }
 
 
@@ -1400,27 +811,27 @@ void I_ShutdownMouse (void)
 
 void I_ReadMouse (void)
 {
-        event_t ev;
+	event_t ev;
 
 //
 // mouse events
 //
-        if (!mousepresent)
-                return;
+	if (!mousepresent)
+		return;
 
-        ev.type = ev_mouse;
+	ev.type = ev_mouse;
 
-        memset (&dpmiregs,0,sizeof(dpmiregs));
-        dpmiregs.eax = 3;                               // read buttons / position
-        DPMIInt (0x33);
-        ev.data1 = dpmiregs.ebx;
+	memset (&dpmiregs,0,sizeof(dpmiregs));
+	dpmiregs.eax = 3;                               // read buttons / position
+	DPMIInt (0x33);
+	ev.data1 = dpmiregs.ebx;
 
-        dpmiregs.eax = 11;                              // read counters
-        DPMIInt (0x33);
-        ev.data2 = (short)dpmiregs.ecx;
-        ev.data3 = -(short)dpmiregs.edx;
+	dpmiregs.eax = 11;                              // read counters
+	DPMIInt (0x33);
+	ev.data2 = (short)dpmiregs.ecx;
+	ev.data3 = -(short)dpmiregs.edx;
 
-        D_PostEvent (&ev);
+	D_PostEvent (&ev);
 }
 
 /*
@@ -1435,44 +846,44 @@ int     joyxl, joyxh, joyyl, joyyh;
 
 boolean WaitJoyButton (void)
 {
-        int             oldbuttons, buttons;
+	int oldbuttons, buttons;
 
-        oldbuttons = 0;
-        do
-        {
-                I_WaitVBL (1);
-                buttons =  ((inp(0x201) >> 4)&1)^1;
-                if (buttons != oldbuttons)
-                {
-                        oldbuttons = buttons;
-                        continue;
-                }
+	oldbuttons = 0;
+	do
+	{
+		I_WaitVBL (1);
+		buttons =  ((inp(0x201) >> 4)&1)^1;
+		if (buttons != oldbuttons)
+		{
+			oldbuttons = buttons;
+			continue;
+		}
 
-                if ( (lastpress& 0x7f) == 1 )
-                {
-                        joystickpresent = false;
-                        return false;
-                }
-        } while ( !buttons);
+		if ( (lastpress& 0x7f) == 1 )
+		{
+			joystickpresent = false;
+			return false;
+		}
+	} while ( !buttons);
 
-        do
-        {
-                I_WaitVBL (1);
-                buttons =  ((inp(0x201) >> 4)&1)^1;
-                if (buttons != oldbuttons)
-                {
-                        oldbuttons = buttons;
-                        continue;
-                }
+	do
+	{
+		I_WaitVBL (1);
+		buttons =  ((inp(0x201) >> 4)&1)^1;
+		if (buttons != oldbuttons)
+		{
+			oldbuttons = buttons;
+			continue;
+		}
 
-                if ( (lastpress& 0x7f) == 1 )
-                {
-                        joystickpresent = false;
-                        return false;
-                }
-        } while ( buttons);
+		if ( (lastpress& 0x7f) == 1 )
+		{
+			joystickpresent = false;
+			return false;
+		}
+	} while ( buttons);
 
-        return true;
+	return true;
 }
 
 
@@ -1485,7 +896,7 @@ boolean WaitJoyButton (void)
 ===============
 */
 
-int             basejoyx, basejoyy;
+int basejoyx, basejoyy;
 
 void I_StartupJoystick (void)
 {
@@ -1579,37 +990,37 @@ void I_JoystickEvents (void)
 
 #define REALSTACKSIZE   1024
 
-dpmiregs_t      dpmiregs;
+dpmiregs_t dpmiregs;
 
-unsigned                realstackseg;
+unsigned realstackseg;
 
 void I_DivException (void);
 int I_SetDivException (void);
 
 void DPMIFarCall (void)
 {
-        segread (&segregs);
-        regs.w.ax = 0x301;
-        regs.w.bx = 0;
-        regs.w.cx = 0;
-        regs.x.edi = (unsigned)&dpmiregs;
-        segregs.es = segregs.ds;
-        int386x( DPMI_INT, &regs, &regs, &segregs );
+	segread (&segregs);
+	regs.w.ax = 0x301;
+	regs.w.bx = 0;
+	regs.w.cx = 0;
+	regs.x.edi = (unsigned)&dpmiregs;
+	segregs.es = segregs.ds;
+	int386x( DPMI_INT, &regs, &regs, &segregs );
 }
 
 
 void DPMIInt (int i)
 {
-        dpmiregs.ss = realstackseg;
-        dpmiregs.sp = REALSTACKSIZE-4;
+	dpmiregs.ss = realstackseg;
+	dpmiregs.sp = REALSTACKSIZE-4;
 
-        segread (&segregs);
-        regs.w.ax = 0x300;
-        regs.w.bx = i;
-        regs.w.cx = 0;
-        regs.x.edi = (unsigned)&dpmiregs;
-        segregs.es = segregs.ds;
-        int386x( DPMI_INT, &regs, &regs, &segregs );
+	segread (&segregs);
+	regs.w.ax = 0x300;
+	regs.w.bx = i;
+	regs.w.cx = 0;
+	regs.x.edi = (unsigned)&dpmiregs;
+	segregs.es = segregs.ds;
+	int386x( DPMI_INT, &regs, &regs, &segregs );
 }
 
 
@@ -1623,42 +1034,42 @@ void DPMIInt (int i)
 
 void I_StartupDPMI (void)
 {
-        extern char __begtext;
-        extern char ___argc;
-        int     n,d;
+	extern char __begtext;
+	extern char ___argc;
+	int     n,d;
 
 //
 // allocate a decent stack for real mode ISRs
 //
-        realstackseg = (int)I_AllocLow (1024) >> 4;
+	realstackseg = (int)I_AllocLow (1024) >> 4;
 
 // 
 // lock the entire program down 
 // 
-//      _dpmi_lockregion (&__begtext, &___argc - &__begtext); 
+	// _dpmi_lockregion (&__begtext, &___argc - &__begtext); 
  
 
 //
 // catch divide by 0 exception
 //
 #if 0
-        segread(&segregs);
-        regs.w.ax = 0x0203;             // DPMI set processor exception handler vector
-        regs.w.bx = 0;                  // int 0
-        regs.w.cx = segregs.cs;
-        regs.x.edx = (int)&I_DivException;
- printf ("%x : %x\n",regs.w.cx, regs.x.edx);
-        int386( DPMI_INT, &regs, &regs);
+	segread(&segregs);
+	regs.w.ax = 0x0203;             // DPMI set processor exception handler vector
+	regs.w.bx = 0;                  // int 0
+	regs.w.cx = segregs.cs;
+	regs.x.edx = (int)&I_DivException;
+	printf ("%x : %x\n",regs.w.cx, regs.x.edx);
+	int386( DPMI_INT, &regs, &regs);
 #endif
 
 #if 0
-        n = I_SetDivException ();
-        printf ("return: %i\n",n);
-        n = 100;
-        d = 0;
-   printf ("100 / 0 = %i\n",n/d);
+	n = I_SetDivException ();
+	printf ("return: %i\n",n);
+	n = 100;
+	d = 0;
+	printf ("100 / 0 = %i\n",n/d);
 
-exit (1);
+	exit (1);
 #endif
 }
 
@@ -1674,16 +1085,6 @@ exit (1);
 
 void (__interrupt __far *oldtimerisr) ();
 
-
-void IO_ColorBlack (int r, int g, int b)
-{
-_outbyte (PEL_WRITE_ADR,0);
-_outbyte(PEL_DATA,r);
-_outbyte(PEL_DATA,g);
-_outbyte(PEL_DATA,b);
-}
-
-
 /*
 ================
 =
@@ -1696,8 +1097,8 @@ _outbyte(PEL_DATA,b);
 
 void __interrupt __far IO_TimerISR (void)
 {
-        ticcount++;
-        _outbyte(0x20,0x20);                            // Ack the interrupt
+	ticcount++;
+	_outbyte(0x20,0x20);                            // Ack the interrupt
 }
 
 /*
@@ -1712,14 +1113,14 @@ void __interrupt __far IO_TimerISR (void)
 
 void IO_SetTimer0(int speed)
 {
-        Con_DPrintf("In IO_SetTimer0 with %i\n", speed);
+	Con_DPrintf("In IO_SetTimer0 with %i\n", speed);
 
-        if (speed > 0 && speed < 150)
-                I_Error ("INT_SetTimer0: %i is a bad value",speed);
+	if (speed > 0 && speed < 150)
+		I_Error ("INT_SetTimer0: %i is a bad value",speed);
 
-        _outbyte(0x43,0x36);                            // Change timer 0
-        _outbyte(0x40,speed);
-        _outbyte(0x40,speed >> 8);
+	_outbyte(0x43,0x36); // Change timer 0
+	_outbyte(0x40,speed);
+	_outbyte(0x40,speed >> 8);
 }
 
 
@@ -1734,21 +1135,21 @@ void IO_SetTimer0(int speed)
 
 void IO_StartupTimer (void)
 {
-        oldtimerisr = _dos_getvect(TIMERINT);
+	oldtimerisr = _dos_getvect(TIMERINT);
 
-        _dos_setvect (0x8000 | TIMERINT, IO_TimerISR);
-        IO_SetTimer0 (VBLCOUNTER);
+	_dos_setvect (0x8000 | TIMERINT, IO_TimerISR);
+	IO_SetTimer0 (VBLCOUNTER);
 }
 
 void IO_ShutdownTimer (void)
 {
-        Con_DPrintf("IO_ShutdownTimer()\n"); // FS: DEBUG
+	Con_DPrintf("IO_ShutdownTimer()\n"); // FS: DEBUG
 
-        if (oldtimerisr)
-        {
-                IO_SetTimer0 (0);              // back to 18.4 ips
-                _dos_setvect (TIMERINT, oldtimerisr);
-        }
+	if (oldtimerisr)
+	{
+		IO_SetTimer0 (0);              // back to 18.4 ips
+		_dos_setvect (TIMERINT, oldtimerisr);
+	}
 }
 
 //===========================================================================
@@ -1766,29 +1167,29 @@ void IO_ShutdownTimer (void)
 
 void I_Init (void)
 {
-        int             i; 
-        extern void I_StartupTimer(void);
+	int             i; 
+	extern void I_StartupTimer(void);
 
-        novideo = M_CheckParm ("novideo"); 
+	novideo = M_CheckParm ("novideo"); 
  
-// check for an external controler 
-        i = M_CheckParm ("-control");           // -control <flat addres> 
-        if (i) 
-        { 
-                doomcon = (doomcontrol_t *)atoi(myargv[i+1]); 
-                DEH_printf ("Using external control API\n"); 
-        } 
+	// check for an external controler 
+	i = M_CheckParm ("-control"); // -control <flat addres> 
+	if (i) 
+	{ 
+		doomcon = (doomcontrol_t *)atoi(myargv[i+1]); 
+		DEH_printf ("Using external control API\n"); 
+	} 
 
-        DEH_printf("I_StartupDPMI\n",1);
-        I_StartupDPMI();
-        DEH_printf("I_StartupMouse\n",1);
-        I_StartupMouse();
-        DEH_printf("I_StartupJoystick\n",1);
-        I_StartupJoystick();
-        DEH_printf("I_StartupKeyboard\n",1);
-        I_StartupKeyboard();
-        DEH_printf("I_StartupSound\n",1);
-        S_Init(snd_SfxVolume,snd_MusicVolume); // FS
+	DEH_printf("I_StartupDPMI\n",1);
+	I_StartupDPMI();
+	DEH_printf("I_StartupMouse\n",1);
+	I_StartupMouse();
+	DEH_printf("I_StartupJoystick\n",1);
+	I_StartupJoystick();
+	DEH_printf("I_StartupKeyboard\n",1);
+	I_StartupKeyboard();
+	DEH_printf("I_StartupSound\n",1);
+	S_Init(snd_SfxVolume,snd_MusicVolume); // FS
 }
 
 
@@ -1804,13 +1205,13 @@ void I_Init (void)
 
 void I_Shutdown (void)
 {
-        I_ShutdownGraphics ();
-        IO_ShutdownTimer ();
-        S_ShutDown ();
-        I_ShutdownMouse ();
-        I_ShutdownKeyboard ();
+	I_ShutdownGraphics ();
+	IO_ShutdownTimer ();
+	S_ShutDown ();
+	I_ShutdownMouse ();
+	I_ShutdownKeyboard ();
 
-        IO_SetTimer0 (0);
+	IO_SetTimer0 (0);
 }
 
 
@@ -1824,19 +1225,19 @@ void I_Shutdown (void)
 
 void I_Error (char *error, ...)
 {
-        union REGS regs;
+	union REGS regs;
 
-        va_list argptr;
+	va_list argptr;
 
-        D_QuitNetGame ();
-        I_Shutdown ();
-        va_start (argptr,error);
-        regs.x.eax = 0x3;
-        int386(0x10, &regs, &regs);
-        vprintf (error,argptr);
-        va_end (argptr);
-        printf ("\n");
-        exit (1);
+	D_QuitNetGame ();
+	I_Shutdown ();
+	va_start (argptr,error);
+	regs.x.eax = 0x3;
+	int386(0x10, &regs, &regs);
+	vprintf (error,argptr);
+	va_end (argptr);
+	printf ("\n");
+	exit (1);
 }
 
 //--------------------------------------------------------------------------
@@ -1850,24 +1251,24 @@ void I_Error (char *error, ...)
 
 void I_Quit(void)
 {
-        byte *scr;
-        char *lumpName;
-        int r;
+	byte *scr;
+	char *lumpName;
+	int r;
 
-        D_QuitNetGame();
-        M_SaveDefaults();
-        M_SaveExtendedDefaults(); // FS: For EXTEND.CFG
+	D_QuitNetGame();
+	M_SaveDefaults();
+	M_SaveExtendedDefaults(); // FS: For EXTEND.CFG
 
-        scr = (byte *)W_CacheLumpName(DEH_String("ENDOOM"), PU_CACHE);
-        I_Shutdown();
-        memcpy((void *)0xb8000, scr, 80*25*2);
-        regs.w.ax = 0x0200;
-        regs.h.bh = 0;
-        regs.h.dl = 0;
-        regs.h.dh = 23;
-        int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // Set text pos // FS: Compiler Warning?
-        _settextposition(24, 1);
-        exit(0);
+	scr = (byte *)W_CacheLumpName(DEH_String("ENDOOM"), PU_CACHE);
+	I_Shutdown();
+	memcpy((void *)0xb8000, scr, 80*25*2);
+	regs.w.ax = 0x0200;
+	regs.h.bh = 0;
+	regs.h.dl = 0;
+	regs.h.dh = 23;
+	int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // Set text pos // FS: Compiler Warning?
+	_settextposition(24, 1);
+	exit(0);
 }
 
 /*
@@ -1880,46 +1281,46 @@ void I_Quit(void)
 
 byte *I_ZoneBase (int *size)
 {
-        int             meminfo[32];
-        int             heap;
-        int             i;
-        int                             block;
-        byte                    *ptr;
+	int meminfo[32];
+	int heap;
+	int i;
+	int block;
+	byte *ptr;
 
-        memset (meminfo,0,sizeof(meminfo));
-        segread(&segregs);
-        segregs.es = segregs.ds;
-        regs.w.ax = 0x500;      // get memory info
-        regs.x.edi = (int)&meminfo;
-        int386x( 0x31, &regs, &regs, &segregs );
+	memset (meminfo,0,sizeof(meminfo));
+	segread(&segregs);
+	segregs.es = segregs.ds;
+	regs.w.ax = 0x500;      // get memory info
+	regs.x.edi = (int)&meminfo;
+	int386x( 0x31, &regs, &regs, &segregs );
 
-        heap = meminfo[0];
-        printf ("DPMI memory: 0x%x",heap); 
+	heap = meminfo[0];
+	printf ("DPMI memory: 0x%x",heap); 
  
-        do
-        {
-                heap -= 0x10000;                // leave 64k alone 
-                if (heap > 0x800000)
-                        heap = 0x800000;
-                ptr = malloc (heap);
-        } while (!ptr);
+	do
+	{
+		heap -= 0x10000;                // leave 64k alone 
+		if (heap > 0x800000)
+			heap = 0x800000;
+		ptr = malloc (heap);
+	} while (!ptr);
 
-        printf (", 0x%x allocated for zone\n", heap); 
-        if (heap < 0x180000)
-                I_Error ("Insufficient DPMI memory!");
+	printf (", 0x%x allocated for zone\n", heap); 
+	if (heap < 0x180000)
+		I_Error ("Insufficient DPMI memory!");
 #if 0
-        regs.w.ax = 0x501;      // allocate linear block
-        regs.w.bx = heap>>16;
-        regs.w.cx = heap&0xffff;
-        int386( 0x31, &regs, &regs);
-        if (regs.w.cflag)
-                I_Error ("Couldn't allocate DPMI memory!");
+	regs.w.ax = 0x501;      // allocate linear block
+	regs.w.bx = heap>>16;
+	regs.w.cx = heap&0xffff;
+	int386( 0x31, &regs, &regs);
+	if (regs.w.cflag)
+		I_Error ("Couldn't allocate DPMI memory!");
 
-        block = (regs.w.si << 16) + regs.w.di;
+	block = (regs.w.si << 16) + regs.w.di;
 #endif
 
-        *size = heap;
-        return ptr;
+	*size = heap;
+	return ptr;
 }
 
 /*
@@ -2014,7 +1415,7 @@ void I_EndRead (void)
 
         screenloc += SCREENWIDTH;
     }
-        I_Update();
+	I_Update();
 }
 
 
@@ -2029,24 +1430,22 @@ void I_EndRead (void)
 
 byte *I_AllocLow (int length)
 {
-        byte    *mem;
+	byte    *mem;
 
-        // DPMI call 100h allocates DOS memory
-        segread(&segregs);
-        regs.w.ax = 0x0100;          // DPMI allocate DOS memory
-        regs.w.bx = (length+15) / 16;
-        int386( DPMI_INT, &regs, &regs);
-//      segment = regs.w.ax;
-//   selector = regs.w.dx;
-        if (regs.w.cflag != 0)
-                I_Error ("I_AllocLow: DOS alloc of %i failed, %i free",
-                        length, regs.w.bx*16);
+	// DPMI call 100h allocates DOS memory
+	segread(&segregs);
+	regs.w.ax = 0x0100;          // DPMI allocate DOS memory
+	regs.w.bx = (length+15) / 16;
+	int386( DPMI_INT, &regs, &regs);
+	// segment = regs.w.ax;
+	// selector = regs.w.dx;
+	if (regs.w.cflag != 0)
+		I_Error ("I_AllocLow: DOS alloc of %i failed, %i free", length, regs.w.bx*16);
 
+	mem = (void *) ((regs.x.eax & 0xFFFF) << 4);
 
-        mem = (void *) ((regs.x.eax & 0xFFFF) << 4);
-
-        memset (mem,0,length);
-        return mem;
+	memset (mem,0,length);
+	return mem;
 }
 
 /*
@@ -2073,43 +1472,41 @@ extern  doomcom_t               *doomcom;
 #ifdef OLDNET
 void I_InitNetwork (void)
 {
-        int             i;
+	int i;
 
-        i = M_CheckParm ("-net");
-        if (!i)
-        {
-        //
-        // single player game
-        //
-                doomcom = malloc (sizeof (*doomcom) );
-                if (!doomcom) I_Error("malloc() in I_InitNetwork() failed"); 
-                memset (doomcom, 0, sizeof(*doomcom) );
-                netgame = false;
-                doomcom->id = DOOMCOM_ID;
-                doomcom->numplayers = doomcom->numnodes = 1;
-                doomcom->deathmatch = false;
-                doomcom->consoleplayer = 0;
-                doomcom->ticdup = 1;
-                doomcom->extratics = 0;
-                return;
-        }
+	i = M_CheckParm ("-net");
+	if (!i)
+	{
+		/* single player game */
+		doomcom = malloc (sizeof (*doomcom) );
+		if (!doomcom) I_Error("malloc() in I_InitNetwork() failed"); 
+		memset (doomcom, 0, sizeof(*doomcom) );
+		netgame = false;
+		doomcom->id = DOOMCOM_ID;
+		doomcom->numplayers = doomcom->numnodes = 1;
+		doomcom->deathmatch = false;
+		doomcom->consoleplayer = 0;
+		doomcom->ticdup = 1;
+		doomcom->extratics = 0;
+		return;
+	}
 
-        netgame = true;
-        doomcom = (doomcom_t *)atoi(myargv[i+1]);
-//DEBUG
-doomcom->skill = startskill;
-doomcom->episode = startepisode;
-doomcom->map = startmap;
-doomcom->deathmatch = deathmatch;
+	netgame = true;
+	doomcom = (doomcom_t *)atoi(myargv[i+1]);
+	//DEBUG
+	doomcom->skill = startskill;
+	doomcom->episode = startepisode;
+	doomcom->map = startmap;
+	doomcom->deathmatch = deathmatch;
 }
 #endif
 
 #ifdef OLDNET
 void I_NetCmd (void)
 {
-        if (!netgame)
-                I_Error ("I_NetCmd when not in netgame");
-        DPMIInt (doomcom->intnum);
+	if (!netgame)
+		I_Error ("I_NetCmd when not in netgame");
+	DPMIInt (doomcom->intnum);
 }
 #endif
 
@@ -2127,18 +1524,16 @@ boolean useexterndriver;
 
 void I_CheckExternDriver(void)
 {
+	int i;
 
-       int i;
+	if(!(i = M_CheckParm("-externdriver")))
+	{
+		return;
+	}
+	i_ExternData = (externdata_t *)atoi(myargv[i+1]);
+	i_Vector = i_ExternData->vector;
 
-        if(!(i = M_CheckParm("-externdriver")))
-        {
-                return;
-        }
-        i_ExternData = (externdata_t *)atoi(myargv[i+1]);
-        i_Vector = i_ExternData->vector;
-
-        useexterndriver = true;
-
+	useexterndriver = true;
 }
 
 //=========================================================================
@@ -2150,12 +1545,10 @@ void I_CheckExternDriver(void)
 
 void I_ReadExternDriver(void)
 {
+	event_t ev;
 
-        event_t ev;
-
-        if(useexterndriver)
-        {
-                DPMIInt(i_Vector);
-        }
-
+	if(useexterndriver)
+	{
+		DPMIInt(i_Vector);
+	}
 }
