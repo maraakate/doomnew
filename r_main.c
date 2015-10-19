@@ -32,8 +32,19 @@
 
 #include "r_local.h"
 #include "r_sky.h"
+#include "i_system.h"
+
+#ifdef USE_VRGOGGLES
 #include "svrdos4g.h"
+
+#define DEFAULTVRDIST  157286
+#define DEFAULTVRANGLE 4
+
+extern int vrangle, vrdist;
+#endif // USE_VRGOGGLES
+
 extern	byte* screens[5];
+extern boolean usevrgoggles;
 
 // Fineangles in the SCREENWIDTH wide window.
 #define FIELDOFVIEW		2048	
@@ -809,12 +820,6 @@ R_PointInSubsector
     return &subsectors[nodenum & ~NF_SUBSECTOR];
 }
 
-#define DEFAULTVRDIST  157286
-#define DEFAULTVRANGLE 4
-
-extern int vrangle, vrdist;
-extern boolean usevrgoggles;
-
 //
 // R_SetupFrame
 //
@@ -853,6 +858,7 @@ void R_SetupFrame (player_t* player)
     validcount++;
 }
 
+#ifdef USE_VRGOGGLES
 void R_SetupFrame_VRLeft (player_t* player)
 {		
     int		i;
@@ -930,7 +936,17 @@ void R_SetupFrame_VRRight (player_t* player)
     validcount++;
 	SVRDosSetImage(RIGHT,0,0,320,200,screens[0]);
 }
+#else
+void R_SetupFrame_VRLeft (player_t* player)
+{
+	I_Error("VR Goggles rendering without compiled VR support!");
+}
 
+void R_SetupFrame_VRRight (player_t* player)
+{
+	I_Error("VR Goggles rendering without compiled VR support!");
+}
+#endif // USE_VRGOGGLES
 
 //
 // R_RenderView

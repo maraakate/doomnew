@@ -51,6 +51,8 @@ static byte *saved_background = NULL; // FS: From Chocolate Doom
 #define LOADING_DISK_H 16
 int grmode;
 boolean novideo; // if true, stay in text mode for debugging
+boolean usevrgoggles = false;
+int vrdist = 0, vrangle = 0;
 
 /* FS: Mouse */
 static boolean	mouse_avail;

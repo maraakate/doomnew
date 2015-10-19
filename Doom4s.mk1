@@ -2,452 +2,452 @@
 F:\PROJ\doomnew\am_map.obj : F:\PROJ\doomnew\am_map.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 am_map.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 am_map.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\d_items.obj : F:\PROJ\doomnew\d_items.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 d_items.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 d_items.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\d_main.obj : F:\PROJ\doomnew\d_main.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 d_main.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 d_main.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\d_net.obj : F:\PROJ\doomnew\d_net.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 d_net.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 d_net.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_ammo.obj : F:\PROJ\doomnew\deh_ammo.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_ammo.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_ammo.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_cht.obj : F:\PROJ\doomnew\deh_cht.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_cht.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_cht.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_frme.obj : F:\PROJ\doomnew\deh_frme.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_frme.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_frme.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_io.obj : F:\PROJ\doomnew\deh_io.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_io.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_io.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_main.obj : F:\PROJ\doomnew\deh_main.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_main.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_main.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_map.obj : F:\PROJ\doomnew\deh_map.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_map.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_map.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_misc.obj : F:\PROJ\doomnew\deh_misc.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_misc.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_misc.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_ptr.obj : F:\PROJ\doomnew\deh_ptr.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_ptr.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_ptr.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_snd.obj : F:\PROJ\doomnew\deh_snd.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_snd.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_snd.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_text.obj : F:\PROJ\doomnew\deh_text.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_text.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_text.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_thng.obj : F:\PROJ\doomnew\deh_thng.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_thng.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_thng.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\deh_wpn.obj : F:\PROJ\doomnew\deh_wpn.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 deh_wpn.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 deh_wpn.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\doomdef.obj : F:\PROJ\doomnew\doomdef.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 doomdef.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 doomdef.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\doomstat.obj : F:\PROJ\doomnew\doomstat.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 doomstat.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 doomstat.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\dstrings.obj : F:\PROJ\doomnew\dstrings.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 dstrings.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 dstrings.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\f_finale.obj : F:\PROJ\doomnew\f_finale.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 f_finale.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 f_finale.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\f_wipe.obj : F:\PROJ\doomnew\f_wipe.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 f_wipe.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 f_wipe.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\g_game.obj : F:\PROJ\doomnew\g_game.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 g_game.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 g_game.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\hu_lib.obj : F:\PROJ\doomnew\hu_lib.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 hu_lib.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 hu_lib.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\hu_stuff.obj : F:\PROJ\doomnew\hu_stuff.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 hu_stuff.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 hu_stuff.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\i_cyber.obj : F:\PROJ\doomnew\i_cyber.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 i_cyber.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 i_cyber.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\I_IBM.obj : F:\PROJ\doomnew\I_IBM.C .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 I_IBM.C -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 I_IBM.C -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\i_net.obj : F:\PROJ\doomnew\i_net.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 i_net.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 i_net.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\i_sound.obj : F:\PROJ\doomnew\i_sound.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 i_sound.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 i_sound.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\info.obj : F:\PROJ\doomnew\info.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 info.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20 &
--d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 info.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -o&
+t -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_argv.obj : F:\PROJ\doomnew\m_argv.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_argv.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_argv.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_bbox.obj : F:\PROJ\doomnew\m_bbox.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_bbox.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_bbox.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_cheat.obj : F:\PROJ\doomnew\m_cheat.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_cheat.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_cheat.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_fixed.obj : F:\PROJ\doomnew\m_fixed.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_fixed.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_fixed.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_menu.obj : F:\PROJ\doomnew\m_menu.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_menu.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_menu.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_misc.obj : F:\PROJ\doomnew\m_misc.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_misc.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_misc.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_random.obj : F:\PROJ\doomnew\m_random.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_random.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_random.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\m_swap.obj : F:\PROJ\doomnew\m_swap.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 m_swap.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 m_swap.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\md5.obj : F:\PROJ\doomnew\md5.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 md5.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20 -&
-d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 md5.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -ot&
+ -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_ceilng.obj : F:\PROJ\doomnew\p_ceilng.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_ceilng.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_ceilng.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_doors.obj : F:\PROJ\doomnew\p_doors.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_doors.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_doors.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_enemy.obj : F:\PROJ\doomnew\p_enemy.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_enemy.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_enemy.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_floor.obj : F:\PROJ\doomnew\p_floor.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_floor.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_floor.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_inter.obj : F:\PROJ\doomnew\p_inter.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_inter.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_inter.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_lights.obj : F:\PROJ\doomnew\p_lights.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_lights.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_lights.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_map.obj : F:\PROJ\doomnew\p_map.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_map.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_map.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_maputl.obj : F:\PROJ\doomnew\p_maputl.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_maputl.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_maputl.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_mobj.obj : F:\PROJ\doomnew\p_mobj.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_mobj.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_mobj.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_plats.obj : F:\PROJ\doomnew\p_plats.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_plats.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_plats.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_pspr.obj : F:\PROJ\doomnew\p_pspr.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_pspr.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_pspr.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_saveg.obj : F:\PROJ\doomnew\p_saveg.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_saveg.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_saveg.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_setup.obj : F:\PROJ\doomnew\p_setup.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_setup.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_setup.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_sight.obj : F:\PROJ\doomnew\p_sight.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_sight.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_sight.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_spec.obj : F:\PROJ\doomnew\p_spec.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_spec.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_spec.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_switch.obj : F:\PROJ\doomnew\p_switch.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_switch.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_switch.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_telept.obj : F:\PROJ\doomnew\p_telept.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_telept.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_telept.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_tick.obj : F:\PROJ\doomnew\p_tick.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_tick.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_tick.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\p_user.obj : F:\PROJ\doomnew\p_user.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 p_user.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 p_user.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_bsp.obj : F:\PROJ\doomnew\r_bsp.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_bsp.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_bsp.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_data.obj : F:\PROJ\doomnew\r_data.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_data.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_data.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_draw.obj : F:\PROJ\doomnew\r_draw.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_draw.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_draw.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_main.obj : F:\PROJ\doomnew\r_main.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_main.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_main.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_plane.obj : F:\PROJ\doomnew\r_plane.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_plane.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_plane.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_segs.obj : F:\PROJ\doomnew\r_segs.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_segs.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_segs.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_sky.obj : F:\PROJ\doomnew\r_sky.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_sky.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_sky.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\r_things.obj : F:\PROJ\doomnew\r_things.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 r_things.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 r_things.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\s_sound.obj : F:\PROJ\doomnew\s_sound.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 s_sound.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 s_sound.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\sounds.obj : F:\PROJ\doomnew\sounds.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 sounds.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 sounds.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\st_lib.obj : F:\PROJ\doomnew\st_lib.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 st_lib.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 st_lib.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\st_stuff.obj : F:\PROJ\doomnew\st_stuff.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 st_stuff.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 st_stuff.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\tables.obj : F:\PROJ\doomnew\tables.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 tables.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 tables.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\v_video.obj : F:\PROJ\doomnew\v_video.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 v_video.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 v_video.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\w_merge.obj : F:\PROJ\doomnew\w_merge.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 w_merge.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe&
-20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 w_merge.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq&
+ -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\w_wad.obj : F:\PROJ\doomnew\w_wad.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 w_wad.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe20&
- -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 w_wad.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq -&
+ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\wi_stuff.obj : F:\PROJ\doomnew\wi_stuff.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 wi_stuff.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -o&
-e20 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 wi_stuff.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -z&
+q -ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\z_zone.obj : F:\PROJ\doomnew\z_zone.c .AUTODEPEND
  @F:
  cd F:\PROJ\doomnew
- *wcc386 z_zone.c -i="F:\WATCOM/h" -w4 -e25 -j -ei -zp1 -zq -ot -oa -om -oe2&
-0 -d2 -4s -bt=dos -fo=.obj -mf
+ *wcc386 z_zone.c -i="F:\WATCOM/h" -w4 -e25 -dUSE_VRGOGGLES -j -ei -zp1 -zq &
+-ot -oa -om -oe20 -d2 -4s -bt=dos -fo=.obj -mf
 
 F:\PROJ\doomnew\Doom4s.exe : F:\PROJ\doomnew\am_map.obj F:\PROJ\doomnew\d_it&
 ems.obj F:\PROJ\doomnew\d_main.obj F:\PROJ\doomnew\d_net.obj F:\PROJ\doomnew&

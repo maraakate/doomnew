@@ -1501,6 +1501,7 @@ boolean M_Responder (event_t* ev)
 	if (!menuactive)
 		switch(ch)
 		{
+#ifdef USE_VRGOGGLES
 			case KEY_INS:
 				if(usevrgoggles)
 				{
@@ -1537,6 +1538,7 @@ boolean M_Responder (event_t* ev)
 					HU_SetMessage(&players[consoleplayer], tempstring,true);
 				}
 				break;
+#endif
 
 			case KEY_MINUS:         // Screen size down
 				if (automapactive || chat_on)

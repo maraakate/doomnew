@@ -23,7 +23,12 @@
 #include "m_misc.h"
 #include "d_main.h"
 #include "oldnew.h" // FS: For toggling old code
+
+#ifdef USE_VRGOGGLES
 #include "svrdos4g.h"
+
+SVRDosOption_t svr_options;
+#endif
 
 // Macros
 
@@ -34,15 +39,14 @@
 // Public Data
 
 int DisplayTicker = 0;
-SVRDosOption_t svr_options;
 
 // Code
 
 void main(int argc, char **argv)
 {
-        myargc = argc;
-        myargv = argv;
-        D_DoomMain();
+	myargc = argc;
+	myargv = argv;
+	D_DoomMain();
 }
 
 void I_StartupNet (void);
@@ -51,8 +55,8 @@ void I_ReadExternDriver(void);
 
 typedef struct
 {
-        unsigned        edi, esi, ebp, reserved, ebx, edx, ecx, eax;
-        unsigned short  flags, es, ds, fs, gs, ip, cs, sp, ss;
+	unsigned		edi, esi, ebp, reserved, ebx, edx, ecx, eax;
+	unsigned short	flags, es, ds, fs, gs, ip, cs, sp, ss;
 } dpmiregs_t;
 
 extern  dpmiregs_t      dpmiregs;
@@ -65,16 +69,18 @@ void I_JoystickEvents (void);
 void I_InitDiskFlash (void);
 int I_ReadJoystick (void);
 
+#ifdef USE_VRGOGGLES
 int I_ReadJoystick (void)
 {
 	return 0;
 }
+#endif
 
-extern void I_StartupCyberMan (void);
+extern	void	I_StartupCyberMan (void);
 
-extern  int     usemouse, usejoystick;
+extern	int		usemouse, usejoystick;
 
-extern void **lumpcache;
+extern	void	**lumpcache;
 
 static byte *disk_image = NULL; // FS: From Chocolate Doom
 static byte *saved_background; // FS: From Chocolate Doom
@@ -154,65 +160,12 @@ void S_ShutDown(void)
 =============================================================================
 */
 
-#define SC_INDEX                0x3C4
-#define SC_RESET                0
-#define SC_CLOCK                1
-#define SC_MAPMASK              2
-#define SC_CHARMAP              3
-#define SC_MEMMODE              4
-
-#define CRTC_INDEX              0x3D4
-#define CRTC_H_TOTAL    0
-#define CRTC_H_DISPEND  1
-#define CRTC_H_BLANK    2
-#define CRTC_H_ENDBLANK 3
-#define CRTC_H_RETRACE  4
-#define CRTC_H_ENDRETRACE 5
-#define CRTC_V_TOTAL    6
-#define CRTC_OVERFLOW   7
-#define CRTC_ROWSCAN    8
-#define CRTC_MAXSCANLINE 9
-#define CRTC_CURSORSTART 10
-#define CRTC_CURSOREND  11
-#define CRTC_STARTHIGH  12
-#define CRTC_STARTLOW   13
-#define CRTC_CURSORHIGH 14
-#define CRTC_CURSORLOW  15
-#define CRTC_V_RETRACE  16
-#define CRTC_V_ENDRETRACE 17
-#define CRTC_V_DISPEND  18
-#define CRTC_OFFSET             19
-#define CRTC_UNDERLINE  20
-#define CRTC_V_BLANK    21
-#define CRTC_V_ENDBLANK 22
-#define CRTC_MODE               23
-#define CRTC_LINECOMPARE 24
-
-
-#define GC_INDEX                0x3CE
-#define GC_SETRESET             0
-#define GC_ENABLESETRESET 1
-#define GC_COLORCOMPARE 2
-#define GC_DATAROTATE   3
-#define GC_READMAP              4
-#define GC_MODE                 5
-#define GC_MISCELLANEOUS 6
-#define GC_COLORDONTCARE 7
-#define GC_BITMASK              8
-
-#define ATR_INDEX               0x3c0
-#define ATR_MODE                16
-#define ATR_OVERSCAN    17
-#define ATR_COLORPLANEENABLE 18
-#define ATR_PELPAN              19
-#define ATR_COLORSELECT 20
-
-#define STATUS_REGISTER_1    0x3da
+#define STATUS_REGISTER_1	0x3da
 
 #define PEL_WRITE_ADR   0x3c8
 #define PEL_READ_ADR    0x3c7
-#define PEL_DATA                0x3c9
-#define PEL_MASK                0x3c6
+#define PEL_DATA		0x3c9
+#define PEL_MASK		0x3c6
 
 int grmode;
 
@@ -223,8 +176,11 @@ int grmode;
 //==================================================
 
 boolean         joystickpresent;
-unsigned       joystickx, joysticky; // FS: Needed to be extern -- taniwha
-
+#ifdef USE_VRGOGGLES
+unsigned		joystickx, joysticky;
+#else
+extern unsigned	joystickx, joysticky; // FS: Needed to be extern -- taniwha
+#endif
 
 //==================================================
 
@@ -452,6 +408,7 @@ void I_InitVRGoggles (void)
 		return;
 	}
 
+#ifdef USE_VRGOGGLES
 	usevrgoggles = true;
 	pcscreen = destscreen = (byte *)malloc(SCREENHEIGHT*SCREENWIDTH);
 	SVRDosInit();
@@ -461,6 +418,7 @@ void I_InitVRGoggles (void)
 	SVRDosSetRegistration(TRUE);
 	SVRDosSetImage(LEFT,0,0,320,200,pcscreen);
 	SVRDosSetImage(RIGHT,0,0,320,200,pcscreen);
+#endif
 }
 
 void I_InitGraphics(void)
@@ -494,6 +452,7 @@ void I_ShutdownGraphics(void)
 	Z_Free(flattranslation);
 	Z_Free(sprites);
 
+#ifdef USE_VRGOGGLES
 	if(usevrgoggles)
 	{
 		SVRDosSetMode(SVR_320_200);
@@ -503,6 +462,7 @@ void I_ShutdownGraphics(void)
 		regs.w.ax = 0x13;
 		int386(0x10, &regs, &regs);//(const union REGS *)&regs, &regs); // FS: Compiler Warning?
 	}
+#endif
 
 	if(*(byte *)0x449 == 0x13) // don't reset mode if it didn't get set
 	{
@@ -548,88 +508,86 @@ void I_ReadScreen(byte *scr)
 
 void   I_StartTic (void)
 {
-        int             k;
-        event_t ev;
+	int		k;
+	event_t	ev;
 
 
-        I_ReadMouse ();
+	I_ReadMouse ();
 
 //
 // keyboard events
 //
-        while (kbdtail < kbdhead)
-        {
-                k = keyboardque[kbdtail&(KBDQUESIZE-1)];
-                kbdtail++;
+	while (kbdtail < kbdhead)
+	{
+		k = keyboardque[kbdtail&(KBDQUESIZE-1)];
+		kbdtail++;
 
-                // extended keyboard shift key bullshit
-                if ( (k&0x7f)==SC_LSHIFT || (k&0x7f)==SC_RSHIFT )
-                {
-                        if ( keyboardque[(kbdtail-2)&(KBDQUESIZE-1)]==0xe0 )
-                                continue;
-                        k &= 0x80;
-                        k |= SC_RSHIFT;
-                }
+		// extended keyboard shift key bullshit
+		if ( (k&0x7f)==SC_LSHIFT || (k&0x7f)==SC_RSHIFT )
+		{
+			if ( keyboardque[(kbdtail-2)&(KBDQUESIZE-1)]==0xe0 )
+				continue;
+			k &= 0x80;
+			k |= SC_RSHIFT;
+		}
 
-                if (k==0xe0)
-                        continue;               // special / pause keys
-                if (keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0xe1)
-                        continue;                               // pause key bullshit
+		if (k==0xe0)
+			continue;               // special / pause keys
+		if (keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0xe1)
+			continue;                               // pause key bullshit
 
-                if (k==0xc5 && keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0x9d)
-                {
-                        ev.type = ev_keydown;
-                        ev.data1 = KEY_PAUSE;
-                        D_PostEvent (&ev);
-                        continue;
-                }
+		if (k==0xc5 && keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0x9d)
+		{
+			ev.type = ev_keydown;
+			ev.data1 = KEY_PAUSE;
+			D_PostEvent (&ev);
+			continue;
+		}
 
-                if (k&0x80)
-                        ev.type = ev_keyup;
-                else
-                        ev.type = ev_keydown;
-                k &= 0x7f;
-                switch (k)
-                {
-                case SC_UPARROW:
-                        ev.data1 = KEY_UPARROW;
-                        break;
-                case SC_DOWNARROW:
-                        ev.data1 = KEY_DOWNARROW;
-                        break;
-                case SC_LEFTARROW:
-                        ev.data1 = KEY_LEFTARROW;
-                        break;
-                case SC_RIGHTARROW:
-                        ev.data1 = KEY_RIGHTARROW;
-                        break;
-                default:
-                        ev.data1 = scantokey[k];
-                        break;
-                }
-                D_PostEvent (&ev);
-        }
-
+		if (k&0x80)
+			ev.type = ev_keyup;
+		else
+			ev.type = ev_keydown;
+		k &= 0x7f;
+		switch (k)
+		{
+		case SC_UPARROW:
+			ev.data1 = KEY_UPARROW;
+			break;
+		case SC_DOWNARROW:
+			ev.data1 = KEY_DOWNARROW;
+			break;
+		case SC_LEFTARROW:
+			ev.data1 = KEY_LEFTARROW;
+			break;
+		case SC_RIGHTARROW:
+			ev.data1 = KEY_RIGHTARROW;
+			break;
+		default:
+			ev.data1 = scantokey[k];
+			break;
+		}
+		D_PostEvent (&ev);
+	}
 }
 
 
 void   I_ReadKeys (void)
 {
-        int             k;
-        event_t ev;
+	int		k;
+	event_t	ev;
 
-
-        while (1)
-        {
-           while (kbdtail < kbdhead)
-           {
-                   k = keyboardque[kbdtail&(KBDQUESIZE-1)];
-                   kbdtail++;
-                   printf ("0x%x\n",k);
-                   if (k == 1)
-                           I_Quit ();
-           }
-        }
+	while (1)
+	{
+		while (kbdtail < kbdhead)
+		{
+			k = keyboardque[kbdtail&(KBDQUESIZE-1)];
+			kbdtail++;
+			printf ("0x%x\n",k);
+			if (k == 1)
+				I_Quit ();
+		}
+	}
 }
 
 /*

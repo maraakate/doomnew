@@ -8,8 +8,8 @@ option stub=wstub
 debug all
 libpath %WATCOM%\lib386
 libpath %WATCOM%\lib386\dos
-#lib svr4dos4s
-#lib dmx
+lib noemu387.lib
+lib dmx
 format os2 le
 name d
 
