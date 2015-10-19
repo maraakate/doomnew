@@ -37,6 +37,8 @@ static const char rcsid[] = "$Id: r_main.c,v 1.5 1997/02/03 22:45:12 b1 Exp $";
 
 #include "r_local.h"
 #include "r_sky.h"
+#include "svrdos4g.h"
+extern	byte* screens[5];
 
 // Fineangles in the SCREENWIDTH wide window.
 #define FIELDOFVIEW		2048	
@@ -812,6 +814,8 @@ R_PointInSubsector
     return &subsectors[nodenum & ~NF_SUBSECTOR];
 }
 
+#define DEFAULTVRDIST  157286
+#define DEFAULTVRANGLE 4
 
 
 //
@@ -820,9 +824,11 @@ R_PointInSubsector
 void R_SetupFrame (player_t* player)
 {		
     int		i;
+	int		dx, dy;
+	int		x, y;
     
     viewplayer = player;
-    viewx = player->mo->x;
+   viewx = player->mo->x;
     viewy = player->mo->y;
     viewangle = player->mo->angle + viewangleoffset;
     extralight = player->extralight;
@@ -850,8 +856,44 @@ void R_SetupFrame (player_t* player)
 		
     framecount++;
     validcount++;
+	SVRDosSetImage(LEFT,0,0,320,200,screens[0]);
 }
 
+void R_SetupFrame2 (player_t* player)
+{		
+    int		i;
+    
+    viewplayer = player;
+    viewx = player->mo->x+85000;
+    viewy = player->mo->y+85000;
+    viewangle = player->mo->angle + viewangleoffset+20000000;
+    extralight = player->extralight;
+
+    viewz = player->viewz;
+    
+    viewsin = finesine[viewangle>>ANGLETOFINESHIFT];
+    viewcos = finecosine[viewangle>>ANGLETOFINESHIFT];
+	
+    sscount = 0;
+	
+    if (player->fixedcolormap)
+    {
+	fixedcolormap =
+	    colormaps
+	    + player->fixedcolormap*256*sizeof(lighttable_t);
+	
+	walllights = scalelightfixed;
+
+	for (i=0 ; i<MAXLIGHTSCALE ; i++)
+	    scalelightfixed[i] = fixedcolormap;
+    }
+    else
+	fixedcolormap = 0;
+		
+    framecount++;
+    validcount++;
+	SVRDosSetImage(RIGHT,0,0,320,200,screens[0]);
+}
 
 
 //
@@ -885,4 +927,33 @@ void R_RenderPlayerView (player_t* player)
 
     // Check for new console commands.
     NetUpdate ();				
+
+	I_Update();
+
+	R_SetupFrame2(player);
+    // Clear buffers.
+    R_ClearClipSegs ();
+    R_ClearDrawSegs ();
+    R_ClearPlanes ();
+    R_ClearSprites ();
+    
+    // check for new console commands.
+    NetUpdate ();
+
+    // The head node is the last node output.
+    R_RenderBSPNode (numnodes-1);
+    
+    // Check for new console commands.
+    NetUpdate ();
+    
+    R_DrawPlanes ();
+    
+    // Check for new console commands.
+    NetUpdate ();
+    
+    R_DrawMasked ();
+
+    // Check for new console commands.
+    NetUpdate ();
+	I_Update();
 }
