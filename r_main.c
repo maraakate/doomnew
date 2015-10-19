@@ -818,19 +818,22 @@ R_PointInSubsector
 #define DEFAULTVRANGLE 4
 
 
+extern int vrangle, vrdist;
+
 //
 // R_SetupFrame
 //
 void R_SetupFrame (player_t* player)
 {		
     int		i;
-	int		dx, dy;
-	int		x, y;
-    
+    int		calcangle;
+
+	calcangle = (vrangle*vrdist);
+
     viewplayer = player;
-   viewx = player->mo->x;
-    viewy = player->mo->y;
-    viewangle = player->mo->angle + viewangleoffset;
+	viewx = player->mo->x+vrdist;
+    viewy = player->mo->y+vrdist;
+    viewangle = player->mo->angle + viewangleoffset+calcangle;
     extralight = player->extralight;
 
     viewz = player->viewz;
@@ -862,11 +865,14 @@ void R_SetupFrame (player_t* player)
 void R_SetupFrame2 (player_t* player)
 {		
     int		i;
+    int		calcangle;
+
+	calcangle = (vrangle*vrdist);
     
     viewplayer = player;
-    viewx = player->mo->x+85000;
-    viewy = player->mo->y+85000;
-    viewangle = player->mo->angle + viewangleoffset+20000000;
+    viewx = player->mo->x-vrdist;
+    viewy = player->mo->y-vrdist;
+    viewangle = player->mo->angle + viewangleoffset-calcangle;
     extralight = player->extralight;
 
     viewz = player->viewz;

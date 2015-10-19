@@ -1022,7 +1022,9 @@ void I_Update (void)
 //
 // blit screen to video
 //
-  memcpy(pcscreen, screens[0], SCREENHEIGHT*SCREENWIDTH);
+	memcpy(pcscreen, screens[0], SCREENHEIGHT*SCREENWIDTH);
+//	SVRDosSetImage(LEFT,0,0,320,200,pcscreen);
+//	SVRDosSetImage(RIGHT,0,0,320,200,pcscreen);
 }
 
 //--------------------------------------------------------------------------
@@ -1031,13 +1033,8 @@ void I_Update (void)
 //
 //--------------------------------------------------------------------------
 
-void VI_SetColor(int color,int red,int green,int blue)
-{
- _outbyte(PEL_WRITE_ADR,color);
- _outbyte(PEL_DATA,red);
- _outbyte(PEL_DATA,green);
- _outbyte(PEL_DATA,blue);
- }
+int vrdist = 157286;
+int vrangle = 4;
 
 void I_InitGraphics(void)
 {
@@ -1054,7 +1051,6 @@ void I_InitGraphics(void)
 	pcscreen = destscreen = (byte *)malloc(SCREENHEIGHT*SCREENWIDTH);//(byte *)0xa0000;
 	SVRDosInit();
 	SVRDosSetMode(SVR_320_200_X);
-//	VI_SetColor(255,63,63,63);
 	SVRDosSetBlackCode(0);
 	SVRDosSetWhiteCode(4);
 	SVRDosSetRegistration(TRUE);

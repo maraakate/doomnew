@@ -1320,6 +1320,14 @@ void M_WriteText (int x, int y, char* string)
 //
 // CONTROL PANEL
 //
+#define KEY_INS         (0x80+0x52)
+#define KEY_DEL         (0x80+0x53)
+#define KEY_PGUP        (0x80+0x49)
+#define KEY_PGDN        (0x80+0x51)
+#define KEY_HOME        (0x80+0x47)
+#define KEY_END         (0x80+0x4f)
+
+extern int vrdist, vrangle;
 
 //
 // M_Responder
@@ -1487,11 +1495,32 @@ boolean M_Responder (event_t* ev)
 		return true;
 	}
 		
-    
+
     // F-Keys
 	if (!menuactive)
 		switch(ch)
 		{
+			case KEY_INS:
+					vrdist = vrdist + 1000;
+					sprintf(tempstring,"VR Eye Distance Increased: %d\n", vrdist);
+					HU_SetMessage(&players[consoleplayer], tempstring,true);
+					break;
+			case KEY_DEL:
+					vrdist = vrdist - 1000;
+					sprintf(tempstring,"VR Eye Distance Decreased: %d\n", vrdist);
+					HU_SetMessage(&players[consoleplayer], tempstring,true);
+					break;
+			case KEY_PGUP:
+					vrangle = vrangle + 1;
+					sprintf(tempstring,"VR Eye Angle Increased: %d\n", vrangle);
+					HU_SetMessage(&players[consoleplayer], tempstring,true);
+					break;
+			case KEY_PGDN:
+					vrangle = vrangle - 1;
+					sprintf(tempstring,"VR Eye Angle Distance: %d\n", vrangle);
+					HU_SetMessage(&players[consoleplayer], tempstring,true);
+					break;
+
 			case KEY_MINUS:         // Screen size down
 				if (automapactive || chat_on)
 					return false;
