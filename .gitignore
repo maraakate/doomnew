@@ -14,5 +14,6 @@
 *.wad
 *.dsg
 *.pif
+*.sym
 out.txt
 dndebug.txt

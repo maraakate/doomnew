@@ -1,5 +1,5 @@
 
-# D.EXE and DOOM.EXE make
+# D.EXE and DOOMNEW.EXE make
 
 # --------------------------------------------------------------------------
 #
@@ -23,8 +23,8 @@
 #
 # --------------------------------------------------------------------------
 
-CCOPTS = $(EXTERNOPT) /omaxet /zp1 /4r /ei /j /zq /i=dmx
-#CCOPTS = /d2 /odam /zp1 /4r /ei /j /zq /i=dmx
+CCOPTS = $(EXTERNOPT) /omaxet /zp1 /4s /ei /j /zq /i=3rdparty\include
+#CCOPTS = /d2 /odam /zp1 /4s /ei /j /zq /i=3rdparty\include
 
 LOCOBJS = &
  doomdef.obj &
@@ -108,15 +108,15 @@ LOCOBJS = &
 d.exe : $(LOCOBJS) i_ibm.obj
  wlink @doomnew.wlk
  copy d.exe stripd.exe
- wstrip stripd.exe
- 4gwbind 4gwpro.exe stripd.exe doomnew.exe -V 
- copy /y doomnew.exe D:\PROJ\doom\doom
- copy /y CHANGES.TXT D:\proj\doom\doom
- copy /y TODO.TXT D:\proj\doom\doom
+ wstrip -n stripd.exe
+ 4gwbind 4gwpro.exe stripd.exe doomnew.exe -V
+# copy /y doomnew.exe D:\PROJ\doom\doom
+# copy /y CHANGES.TXT D:\proj\doom\doom
+# copy /y TODO.TXT D:\proj\doom\doom
 # sb /R /O doomnew.exe #Uncomment this to use DOS32/a
 
 i_ibm.obj:
- wcc386 /zp1 /4r /zq /ei /j i_ibm.c
+ wcc386 $(EXTERNOPT) /zp1 /4s /zq /ei /i=3rdparty\include /j i_ibm.c
 
 .c.obj :
  wcc386 $(CCOPTS) $[*
@@ -131,20 +131,17 @@ clean : .SYMBOLIC
  del *.wad
  del *.deh
  del *.dsg
+ del *.sym
+ del *.map
  del dndebug.txt
  del out.txt
- del d.exe
- del stripd.exe
- del doom.exe
- del doomnew.exe
- del doomwatt.exe
  
 final : .SYMBOLIC
  wlink @doomnew.lnk
  copy d.exe stripd.exe
- wstrip stripd.exe
- 4gwbind 4gwpro.exe stripd.exe doomnew.exe -V 
- copy /y doomnew.exe D:\PROJ\doom\doom
- copy /y CHANGES.TXT D:\proj\doom\doom
- copy /y TODO.TXT D:\proj\doom\doom
- sb /R /O doomnew.exe
+ wstrip -n stripd.exe
+ 4gwbind 4gwpro.exe stripd.exe doomnew.exe -V
+# copy /y doomnew.exe D:\PROJ\doom\doom
+# copy /y CHANGES.TXT D:\proj\doom\doom
+# copy /y TODO.TXT D:\proj\doom\doom
+# sb /R /O doomnew.exe #Uncomment this to use DOS32/a

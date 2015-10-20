@@ -89,7 +89,7 @@ byte*			dc_source;
 int			dccount;
 
 // FS: Use linear.asm
-//#ifndef __WATCOMC__
+#ifndef __WATCOMC__
 #ifndef __DJGPP__
 //
 // A column is a vertical slice/span from a wall texture that,
@@ -142,7 +142,7 @@ void R_DrawColumn (void)
 	
     } while (count--); 
 }
-//#endif
+#endif
 #endif
 
 void R_DrawColumnLow (void)
@@ -464,7 +464,7 @@ byte*			ds_source;
 int			dscount;
 
 // FS: Use linear.asm
-//#ifndef __WATCOMC__
+#ifndef __WATCOMC__
 #ifndef __DJGPP__
 //
 // Draws the actual span.
@@ -511,8 +511,8 @@ void R_DrawSpan (void)
 	yfrac += ds_ystep;
 	
     } while (count--); 
-} 
-//#endif
+}
+#endif
 #endif
 
 
