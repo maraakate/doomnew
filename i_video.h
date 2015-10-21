@@ -42,7 +42,7 @@ void I_ShutdownGraphics(void);
 // Takes full 8 bit values.
 void I_SetPalette (byte* palette);
 
-void I_Update (void); // FS
+void I_Update (void);
 void I_UpdateNoBlit (void);
 void I_FinishUpdate (void);
 
@@ -51,14 +51,10 @@ void I_WaitVBL(int count);
 
 void I_ReadScreen (byte* scr);
 
+void I_InitDiskFlash (void);
 void I_BeginRead (void);
 void I_EndRead (void);
 
-
+extern boolean novideo;
 
 #endif
-//-----------------------------------------------------------------------------
-//
-// $Log:$
-//
-//-----------------------------------------------------------------------------

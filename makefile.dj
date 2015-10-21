@@ -39,8 +39,6 @@ DOS = $(O)/am_map.o \
 	$(O)/hu_lib.o \
 	$(O)/hu_stuff.o \
 	$(O)/i_main.o \
-	$(O)/i_net.o \
-	$(O)/i_djgpp.o \
 	$(O)/info.o \
 	$(O)/linear.o \
 	$(O)/m_argv.o \
@@ -83,8 +81,10 @@ DOS = $(O)/am_map.o \
 	$(O)/sounds.o \
 	$(O)/st_lib.o \
 	$(O)/st_stuff.o \
+	$(O)/sys_dosdj.o \
 	$(O)/tables.o \
 	$(O)/v_video.o \
+	$(O)/vid_dosdj.o \
 	$(O)/w_merge.o \
 	$(O)/w_wad.o \
 	$(O)/wi_stuff.o \

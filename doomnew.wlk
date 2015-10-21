@@ -17,12 +17,11 @@ name d
 file doomdef.obj
 file doomstat.obj
 file dstrings.obj
-file i_ibm.obj
+file sys_dosw.obj
 file i_ibm_a.obj
 file i_cyber.obj
-file i_net.obj
 file linear.obj
-file i_sound.obj
+file snd_dmx.obj
 file tables.obj
 file f_finale.obj
 file f_wipe.obj

@@ -9,7 +9,7 @@
 #include "doomdata.h"
 #include "R_local.h"
 #include "sounds.h"
-#include "i_sound.h"
+#include "snd_dmx.h"
 #include "i_system.h"
 #include "dmx.h"
 #include "z_zone.h"

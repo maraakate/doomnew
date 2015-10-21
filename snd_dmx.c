@@ -1,4 +1,4 @@
-// I_SOUND.C
+/* SND_DMX.C */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -6,7 +6,7 @@
 #include "doomstat.h"
 #include "dmx.h"
 #include "gus.h" /* FS: Internal GUS*.WADs */
-#include "i_sound.h"
+#include "snd_dmx.h"
 #include "i_system.h"
 #include "m_argv.h"
 #include "m_misc.h"

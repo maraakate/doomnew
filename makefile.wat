@@ -30,11 +30,9 @@ LOCOBJS = &
  doomdef.obj &
  doomstat.obj &
  dstrings.obj &
- i_ibm_a.obj &
  i_cyber.obj &
- i_net.obj &
  linear.obj &
- i_sound.obj &
+ snd_dmx.obj &
  tables.obj &
  f_finale.obj &
  f_wipe.obj &
@@ -105,7 +103,7 @@ LOCOBJS = &
  i_ibm_a.obj &
  linear.obj &
 
-d.exe : $(LOCOBJS) i_ibm.obj
+d.exe : $(LOCOBJS) sys_dosw.obj
  wlink @doomnew.wlk
  copy d.exe stripd.exe
  wstrip -n stripd.exe
@@ -115,8 +113,8 @@ d.exe : $(LOCOBJS) i_ibm.obj
 # copy /y TODO.TXT D:\proj\doom\doom
 # sb /R /O doomnew.exe #Uncomment this to use DOS32/a
 
-i_ibm.obj:
- wcc386 $(EXTERNOPT) /zp1 /4s /zq /ei /i=3rdparty\include /j i_ibm.c
+sys_dosw.obj:
+ wcc386 $(EXTERNOPT) /zp1 /4s /zq /ei /i=3rdparty\include /j sys_dosw.c
 
 .c.obj :
  wcc386 $(CCOPTS) $[*

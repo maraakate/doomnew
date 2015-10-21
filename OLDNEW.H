@@ -1,11 +1,13 @@
-// Oldnew.h
+/* FS: For toggling old code */
 
-// FS: For toggling old code
+#ifndef __OLDNEW_H
+#define __OLDNEW_H
 
-#define OLDNET // FS: Do NOT use WATT320
-#undef OLDSOUND // FS: Use the new S_Sound.c from linuxdoom
+#define OLDNET /* FS: Do NOT use WATT32 */
 
-// FS: Just some paranoia to remove other operating system specific code
+/* FS: Just some paranoia to remove *nix and friends specific code */
 #undef NORMALUNIX
 #undef LINUX
 #undef __NeXT__
+
+#endif // __OLDNEW_H

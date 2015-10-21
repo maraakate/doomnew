@@ -1,7 +1,5 @@
 // S_sound.c
 
-#ifndef OLDSOUND
-
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -10,7 +8,7 @@
 #endif
 
 #include "i_system.h"
-#include "i_sound.h"
+#include "snd_dmx.h"
 #include "sounds.h"
 #include "s_sound.h"
 
@@ -712,5 +710,3 @@ int S_getChannel (void* origin, sfxinfo_t* sfxinfo)
 
 	return cnum;
 }
-
-#endif

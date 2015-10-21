@@ -41,7 +41,7 @@
 #include "m_menu.h"
 
 #include "i_system.h"
-#include "i_sound.h"
+#include "snd_dmx.h"
 #include "i_video.h"
 
 #include "g_game.h"
