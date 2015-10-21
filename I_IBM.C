@@ -79,10 +79,10 @@ static byte *saved_background; /* FS: From Chocolate Doom */
 
 void Con_DPrintf (char *string, ...) /* FS: For some verbose debugging when I need it */
 {
-	va_list         args;
-	char            *buffer;
-	extern int      dndebug;
-	FILE            *f;
+	va_list		args;
+	char		*buffer;
+	extern int	dndebug;
+	FILE		*f;
 
 	if(!dndebug) /* FS: Not using this */
 		return;
@@ -144,8 +144,8 @@ void S_ShutDown(void)
 /* CONSTANTS */
 #define STATUS_REGISTER_1	0x3da
 
-#define PEL_WRITE_ADR   0x3c8
-#define PEL_READ_ADR    0x3c7
+#define PEL_WRITE_ADR	0x3c8
+#define PEL_READ_ADR	0x3c7
 #define PEL_DATA		0x3c9
 #define PEL_MASK		0x3c6
 
@@ -205,26 +205,26 @@ int kbdtail, kbdhead;
 #define SC_LSHIFT       0x2a
 
 byte        scantokey[128] =
-                                        {
+{
 //  0           1       2       3       4       5       6       7
 //  8           9       A       B       C       D       E       F
-        0  ,    27,     '1',    '2',    '3',    '4',    '5',    '6',
-        '7',    '8',    '9',    '0',    '-',    '=',    KEY_BACKSPACE, 9, // 0
-        'q',    'w',    'e',    'r',    't',    'y',    'u',    'i',
-        'o',    'p',    '[',    ']',    13 ,    KEY_RCTRL,'a',  's',      // 1
-        'd',    'f',    'g',    'h',    'j',    'k',    'l',    ';',
-        39 ,    '`',    KEY_LSHIFT,92,  'z',    'x',    'c',    'v',      // 2
-        'b',    'n',    'm',    ',',    '.',    '/',    KEY_RSHIFT,'*',
-        KEY_RALT,' ',   0  ,    KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5,   // 3
-        KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10,0  ,    0  , KEY_HOME,
-        KEY_UPARROW,KEY_PGUP,'-',KEY_LEFTARROW,'5',KEY_RIGHTARROW,'+',KEY_END, //4
-        KEY_DOWNARROW,KEY_PGDN,KEY_INS,KEY_DEL,0,0,             0,              KEY_F11,
-        KEY_F12,0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,        // 5
-        0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
-        0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,        // 6
-        0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
-        0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0         // 7
-                                        };
+	0  ,    27,     '1',    '2',    '3',    '4',    '5',    '6',
+	'7',    '8',    '9',    '0',    '-',    '=',    KEY_BACKSPACE, 9, // 0
+	'q',    'w',    'e',    'r',    't',    'y',    'u',    'i',
+	'o',    'p',    '[',    ']',    13 ,    KEY_RCTRL,'a',  's',      // 1
+	'd',    'f',    'g',    'h',    'j',    'k',    'l',    ';',
+	39 ,    '`',    KEY_LSHIFT,92,  'z',    'x',    'c',    'v',      // 2
+	'b',    'n',    'm',    ',',    '.',    '/',    KEY_RSHIFT,'*',
+	KEY_RALT,' ',   0  ,    KEY_F1, KEY_F2, KEY_F3, KEY_F4, KEY_F5,   // 3
+	KEY_F6, KEY_F7, KEY_F8, KEY_F9, KEY_F10,0  ,    0  , KEY_HOME,
+	KEY_UPARROW,KEY_PGUP,'-',KEY_LEFTARROW,'5',KEY_RIGHTARROW,'+',KEY_END, //4
+	KEY_DOWNARROW,KEY_PGDN,KEY_INS,KEY_DEL,0,0,             0,              KEY_F11,
+	KEY_F12,0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,        // 5
+	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
+	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,        // 6
+	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
+	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0         // 7
+};
 
 /* ========================================================================== */
 typedef struct 
@@ -255,13 +255,11 @@ int I_GetTime (void)
 	ticcount++;
 #endif
 	return ticcount; 
-} 
+}
 
 /* ============================================================================ */
 void I_WaitVBL(int vbls)
 {
-	int i;
-	int old;
 	int stat;
 
 	if(novideo)
@@ -312,11 +310,6 @@ boolean usevrgoggles = false;
 int vrdist = 157286;
 int vrangle = 4;
 
-void I_Update (void)
-{
-	/* blit screen to video */
-	memcpy(pcscreen, screens[0], SCREENHEIGHT*SCREENWIDTH);
-}
 
 void I_InitVRGoggles (void)
 {
@@ -337,6 +330,12 @@ void I_InitVRGoggles (void)
 	SVRDosSetImage(LEFT,0,0,320,200,pcscreen);
 	SVRDosSetImage(RIGHT,0,0,320,200,pcscreen);
 #endif
+}
+
+void I_Update (void)
+{
+	/* blit screen to video */
+	memcpy(pcscreen, screens[0], SCREENHEIGHT*SCREENWIDTH);
 }
 
 void I_InitGraphics(void)
@@ -406,7 +405,6 @@ void   I_StartTic (void)
 {
 	int		k;
 	event_t	ev;
-
 
 	I_ReadMouse ();
 

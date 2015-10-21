@@ -1,3 +1,5 @@
+/* I_DJGPP.C -- MS-DOS Sub-system for DJGPP */
+
 #include <pc.h>
 #include <dpmi.h>
 #include <dos.h>
@@ -8,23 +10,23 @@
 #include <sys/time.h>
 #include <unistd.h>
 
-#include "i_system.h"
-#include "i_net.h"
-#include "d_net.h"
-#include "doomstat.h"
-#include "z_zone.h"
-#include "v_video.h"
-#include "d_event.h"
-#include "doomdef.h"
 #include "doomdata.h"
 #include "R_local.h"
 #include "sounds.h"
 #include "i_sound.h"
+#include "i_system.h"
+#include "z_zone.h"
 #include "w_wad.h"
-#include "dosisms.h"
-#include "d_main.h"
-#include "g_game.h"
+#include "i_net.h"
+#include "d_net.h"
+#include "doomstat.h"
+#include "v_video.h"
+#include "d_event.h"
+#include "doomdef.h"
 #include "m_misc.h"
+#include "d_main.h"
+#include "dosisms.h"
+#include "g_game.h"
 
 /* FS: Stubs */
 void I_NetCmd (void){}
@@ -36,21 +38,48 @@ void I_ShutdownMusic(void) {}
 /* FS: Prototypes */
 void I_ShutdownKeyboard (void);
 void I_Update (void);
+void I_InitDiskFlash (void);
 void I_ShutdownGraphics(void);
+
+
+#define MAX_PRINTMSG 16384
+void Con_DPrintf (char *string, ...) /* FS: For some verbose debugging when I need it */
+{
+	va_list		args;
+	static char	buffer[MAX_PRINTMSG];
+	extern int	dndebug;
+	FILE		*f;
+
+	if(!dndebug) /* FS: Not using this */
+		return;
+
+	va_start(args, string);
+	f = fopen("dndebug.txt", "a+");
+
+	if(f)
+	{
+		vsprintf(buffer,string,args);
+		fputs(buffer, f);
+		fclose(f);
+	}
+	va_end(args);
+}
 
 int	mb_used = 6;
 extern boolean demorecording;
 
+/* FS: Timer */
+int curtime;
 /* FS: Video */
 #define STATUS_REGISTER_1    0x3da
-#define PEL_WRITE_ADR   0x3c8
-#define PEL_DATA                0x3c9
+#define PEL_WRITE_ADR	0x3c8
+#define PEL_DATA		0x3c9
 static byte *disk_image = NULL; // FS: From Chocolate Doom
 static byte *saved_background = NULL; // FS: From Chocolate Doom
 #define LOADING_DISK_W 16
 #define LOADING_DISK_H 16
 int grmode;
-boolean novideo; // if true, stay in text mode for debugging
+boolean novideo; /* if true, stay in text mode for debugging */
 boolean usevrgoggles = false;
 int vrdist = 0, vrangle = 0;
 
@@ -81,7 +110,7 @@ int kbdtail, kbdhead;
 #define SC_LSHIFT       0x2a
 
 byte        scantokey[128] =
-					{
+{
 //  0           1       2       3       4       5       6       7
 //  8           9       A       B       C       D       E       F
 	0  ,    27,     '1',    '2',    '3',    '4',    '5',    '6',
@@ -100,7 +129,7 @@ byte        scantokey[128] =
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,        // 6
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0,
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0         // 7
-					};
+};
 
 void
 I_Tactile
@@ -112,12 +141,100 @@ I_Tactile
   on = off = total = 0;
 }
 
-ticcmd_t	emptycmd;
-ticcmd_t*	I_BaseTiccmd(void)
+ticcmd_t emptycmd;
+ticcmd_t *I_BaseTiccmd (void)
 {
     return &emptycmd;
 }
 
+
+/* Returns time in 1/70th second tics. */
+int I_GetTime (void)
+{
+#if 0 /* FS: Old linux time */
+    struct timeval	tp;
+    struct timezone	tzp;
+    int			newtics;
+    static int		basetime=0;
+  
+    gettimeofday(&tp, &tzp);
+    if (!basetime)
+		basetime = tp.tv_sec;
+    newtics = (tp.tv_sec-basetime)*TICRATE + tp.tv_usec*TICRATE/1000000;
+    return newtics;
+#else
+	curtime = (int)(uclock()) / (int)(UCLOCKS_PER_SEC/TICRATE);
+	return curtime;
+#endif
+}
+
+/* ============================================================================ */
+void I_WaitVBL(int vbls)
+{
+	int stat;
+
+	if(novideo)
+	{
+		return;
+	}
+	while(vbls--)
+	{
+		do
+		{
+			stat = inp(STATUS_REGISTER_1);
+			if(stat&8)
+			{
+				break;
+			}
+		} while(1);
+		do
+		{
+			stat = inp(STATUS_REGISTER_1);
+			if((stat&8) == 0)
+			{
+				break;
+			}
+		} while(1);
+	}
+}
+
+/* Palette source must use 8 bit RGB elements. */
+void I_SetPalette(byte *palette)
+{
+	int i;
+
+	if(novideo)
+	{
+		return;
+	}
+	I_WaitVBL(1);
+	outportb(PEL_WRITE_ADR, 0);
+	for(i = 0; i < 768; i++)
+	{
+		outportb(PEL_DATA, (gammatable[usegamma][*palette++])>>2);
+	}
+}
+
+/* ============================================================================ */
+byte *pcscreen, *destscreen, *destview;
+
+void I_Update (void)
+{
+	/* blit screen to video */
+	dosmemput(screens[0],SCREENWIDTH*SCREENHEIGHT,0xA0000);
+}
+
+void I_InitGraphics(void)
+{
+	__dpmi_regs regs;
+
+	regs.x.ax = 0x13;
+	__dpmi_int(0x10, &regs);
+
+	pcscreen = destscreen = (byte *)0xa0000;
+	I_SetPalette((byte *)W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
+	I_InitDiskFlash();
+}
 
 int  I_GetHeapSize (void)
 {
@@ -163,6 +280,51 @@ void I_InitDiskFlash (void)
 
     Z_ChangeTag(disk, PU_CACHE);
 
+}
+
+void I_ShutdownGraphics(void)
+{
+	__dpmi_regs regs;
+	byte    screen[80*25*2];
+	byte    *d;
+	extern spritedef_t*	sprites;
+
+	d = (byte *)W_CacheLumpName(DEH_String("ENDOOM"), PU_CACHE);
+	if (d)
+		memcpy (screen, d, sizeof(screen));
+
+	Con_DPrintf("I_ShutdownGraphics()\n");
+
+	if(saved_background)
+		Z_Free(saved_background);
+	if(disk_image)
+		Z_Free(disk_image);
+	Z_Free(flattranslation);
+	Z_Free(sprites);
+
+	// set text mode
+	regs.x.ax = 3;
+	__dpmi_int(0x10, &regs);
+
+	if (d)
+	{
+		memcpy ((void *)real2ptr(0xb8000), screen,80*25*2);
+
+	// set text pos
+		regs.x.ax = 0x0200;
+		regs.h.bh = 0;
+		regs.h.dl = 0;
+		regs.h.dh = 23;
+		dos_int86 (0x10);
+	}
+	else
+		printf ("couldn't load endoom.\n");
+}
+
+/* Reads the screen currently displayed into a linear buffer. */
+void I_ReadScreen(byte *scr)
+{
+	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
 }
 
 // draw disk icon
@@ -248,29 +410,6 @@ void I_Error (char *error, ...)
     exit(-1);
 }
 
-//
-// I_GetTime
-// returns time in 1/70th second tics
-int curtime;
-int  I_GetTime (void)
-{
-#if 0 /* FS: Old linux time */
-    struct timeval	tp;
-    struct timezone	tzp;
-    int			newtics;
-    static int		basetime=0;
-  
-    gettimeofday(&tp, &tzp);
-    if (!basetime)
-		basetime = tp.tv_sec;
-    newtics = (tp.tv_sec-basetime)*TICRATE + tp.tv_usec*TICRATE/1000000;
-    return newtics;
-#else
-	curtime = (int)(uclock()) / (int)(UCLOCKS_PER_SEC/TICRATE);
-	return curtime;
-#endif
-}
-
 void I_Quit (void)
 {
     D_QuitNetGame ();
@@ -288,7 +427,7 @@ static void TrapKey(void)
 	keyboardque[kbdhead&(KBDQUESIZE-1)] = lastpress = dos_inportb(0x60);
 	kbdhead++;
 
-// acknowledge the interrupt
+	/* acknowledge the interrupt */
 	dos_outportb(0x20,0x20);
 }
 
@@ -296,9 +435,7 @@ void I_ReadMouse(void)
 {
 	event_t ev;
 
-//
-// mouse events
-//
+	/* mouse events */
 	if (!mouse_avail)
 		return;
 
@@ -317,27 +454,33 @@ void I_ReadMouse(void)
 	D_PostEvent (&ev);
 }
 
+/* =========================================================================== */
 #define SC_UPARROW              0x48
 #define SC_DOWNARROW    0x50
 #define SC_LEFTARROW            0x4b
 #define SC_RIGHTARROW   0x4d
 
+/*
+ * called by D_DoomLoop
+ * called before processing each tic in a frame
+ * can call D_PostEvent
+ * asyncronous interrupt functions should maintain private ques that are
+ * read by the syncronous functions to be converted into events
+ */
 void   I_StartTic (void)
 {
-	int             k;
-	event_t ev;
+	int		k;
+	event_t	ev;
 
 	I_ReadMouse ();
 
-//
-// keyboard events
-//
+	/* keyboard events */
 	while (kbdtail < kbdhead)
 	{
 		k = keyboardque[kbdtail&(KBDQUESIZE-1)];
 		kbdtail++;
 
-		// extended keyboard shift key bullshit
+		/* extended keyboard shift key bullshit */
 		if ( (k&0x7f)==SC_LSHIFT || (k&0x7f)==SC_RSHIFT )
 		{
 			if ( keyboardque[(kbdtail-2)&(KBDQUESIZE-1)]==0xe0 )
@@ -347,9 +490,9 @@ void   I_StartTic (void)
 		}
 
 		if (k==0xe0)
-			continue;               // special / pause keys
+			continue; /* special / pause keys */
 		if (keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0xe1)
-			continue;                               // pause key bullshit
+			continue; /* pause key bullshit */
 
 		if (k==0xc5 && keyboardque[(kbdtail-2)&(KBDQUESIZE-1)] == 0x9d)
 		{
@@ -387,147 +530,17 @@ void   I_StartTic (void)
 
 }
 
-#define MAX_PRINTMSG 16384
-void Con_DPrintf (char *string, ...) // FS: For some verbose debugging when I need it
-{
-	va_list		args;
-	static char	buffer[MAX_PRINTMSG];
-	extern int	dndebug;
-	FILE		*f;
 
-	if(!dndebug) // FS: Not using this
-		return;
 
-	va_start(args, string);
-	f = fopen("dndebug.txt", "a+");
-
-	if(f)
-	{
-		vsprintf(buffer,string,args);
-		fputs(buffer, f);
-		fclose(f);
-	}
-	va_end(args);
-}
-
-void I_WaitVBL(int vbls)
-{
-	int stat;
-
-	if(novideo)
-	{
-		return;
-	}
-	while(vbls--)
-	{
-		do
-		{
-			stat = inp(STATUS_REGISTER_1);
-			if(stat&8)
-			{
-				break;
-			}
-		} while(1);
-		do
-		{
-			stat = inp(STATUS_REGISTER_1);
-			if((stat&8) == 0)
-			{
-				break;
-			}
-		} while(1);
-	}
-}
-
-void I_SetPalette(byte *palette)
-{
-	int i;
-
-	if(novideo)
-	{
-		return;
-	}
-	I_WaitVBL(1);
-	outportb(PEL_WRITE_ADR, 0);
-	for(i = 0; i < 768; i++)
-	{
-		outportb(PEL_DATA, (gammatable[usegamma][*palette++])>>2);
-	}
-}
-
-byte *pcscreen, *destscreen, *destview;
-
-void I_Update (void)
-{
-	// blit screen to video
-	dosmemput(screens[0],SCREENWIDTH*SCREENHEIGHT,0xA0000);
-}
-
-void I_InitGraphics(void)
-{
-	__dpmi_regs regs;
-
-	regs.x.ax = 0x13;
-	__dpmi_int(0x10, &regs);
-
-	pcscreen = destscreen = (byte *)0xa0000;
-	I_SetPalette((byte *)W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
-	I_InitDiskFlash();
-}
-
-void I_ShutdownGraphics(void)
-{
-	__dpmi_regs regs;
-	byte    screen[80*25*2];
-	byte    *d;
-	extern spritedef_t*	sprites;
-
-	d = (byte *)W_CacheLumpName(DEH_String("ENDOOM"), PU_CACHE);
-	if (d)
-		memcpy (screen, d, sizeof(screen));
-
-	Con_DPrintf("I_ShutdownGraphics()\n");
-
-	if(saved_background)
-		Z_Free(saved_background);
-	if(disk_image)
-		Z_Free(disk_image);
-	Z_Free(flattranslation);
-	Z_Free(sprites);
-
-	// set text mode
-	regs.x.ax = 3;
-	__dpmi_int(0x10, &regs);
-
-	if (d)
-	{
-		memcpy ((void *)real2ptr(0xb8000), screen,80*25*2);
-
-	// set text pos
-		regs.x.ax = 0x0200;
-		regs.h.bh = 0;
-		regs.h.dl = 0;
-		regs.h.dh = 23;
-		dos_int86 (0x10);
-	}
-	else
-		printf ("couldn't load endoom.\n");
-}
-
-void I_ReadScreen(byte *scr)
-{
-	// Reads the screen currently displayed into a linear buffer.
-	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
-}
-
+/* ============================================================================ */
 void I_InitNetwork (void)
 {
-	int             i;
+	int i;
 
 	i = M_CheckParm ("-net");
 	if (!i)
 	{
-		// single player game
+		/* single player game */
 		doomcom = malloc (sizeof (*doomcom) );
 		if (!doomcom) I_Error("malloc() in I_InitNetwork() failed"); 
 		memset (doomcom, 0, sizeof(*doomcom) );
@@ -543,7 +556,7 @@ void I_InitNetwork (void)
 
 	netgame = true;
 	doomcom = (doomcom_t *)atoi(myargv[i+1]);
-	//DEBUG
+
 	doomcom->skill = startskill;
 	doomcom->episode = startepisode;
 	doomcom->map = startmap;
@@ -555,7 +568,7 @@ static void I_StartupMouse (void)
 	if (M_CheckParm ("nomouse"))
 		return;
 
-	// check for mouse
+	/* check for mouse */
 	regs.x.ax = 0;
 	dos_int86(0x33);
 	mouse_avail = regs.x.ax;
