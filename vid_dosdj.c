@@ -20,8 +20,6 @@ int vrdist = 0, vrangle = 0;
 boolean novideo; /* if true, stay in text mode for debugging */
 boolean usevrgoggles = false;
 
-byte *pcscreen, *destscreen, *destview;
-
 void I_WaitVBL(int vbls)
 {
 	int stat;
@@ -81,7 +79,6 @@ void I_InitGraphics(void)
 	regs.x.ax = 0x13;
 	__dpmi_int(0x10, &regs);
 
-	pcscreen = destscreen = (byte *)0xa0000;
 	I_SetPalette((byte *)W_CacheLumpName(DEH_String("PLAYPAL"), PU_CACHE));
 	I_InitDiskFlash();
 }

@@ -104,7 +104,7 @@ LOCOBJS = &
  linear.obj &
 
 d.exe : $(LOCOBJS) sys_dosw.obj
- wlink name d sys dos4g op st=65536 op m libr 3rdparty\libs\dmx_s.lib,3rdparty\libs\svr4dos4s.lib op maxe=25 op symf @doomvr.wlk
+ wlink @doomvr.wlk
  copy d.exe stripd.exe
  wstrip -n stripd.exe
  4gwbind 4gwpro.exe stripd.exe doomvr.exe -V 
@@ -135,7 +135,7 @@ clean : .SYMBOLIC
  del out.txt
  
 final : .SYMBOLIC
- wlink name d sys dos4g op st=65536 op m libr 3rdparty\libs\dmx_s.lib,3rdparty\libs\svr4dos4s.lib op maxe=25 op symf @doomvr.wlk
+ wlink @doomvr.wlk
  copy d.exe stripd.exe
  wstrip -n stripd.exe
  4gwbind 4gwpro.exe stripd.exe doomvr.exe -V 
