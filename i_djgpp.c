@@ -40,6 +40,7 @@ void I_ShutdownKeyboard (void);
 void I_Update (void);
 void I_InitDiskFlash (void);
 void I_ShutdownGraphics(void);
+void I_ReadMouse (void);
 
 
 #define MAX_PRINTMSG 16384
@@ -131,13 +132,15 @@ byte        scantokey[128] =
 	0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0  ,    0         // 7
 };
 
+/* ========================================================================== */
+
 void
 I_Tactile
 ( int	on,
   int	off,
   int	total )
 {
-  // UNUSED.
+  /* UNUSED. */
   on = off = total = 0;
 }
 
@@ -236,52 +239,6 @@ void I_InitGraphics(void)
 	I_InitDiskFlash();
 }
 
-int  I_GetHeapSize (void)
-{
-    return mb_used*1024*1024;
-}
-
-byte* I_ZoneBase (int*	size)
-{
-    *size = mb_used*1024*1024;
-    return (byte *) malloc (*size);
-}
-
-void I_InitDiskFlash (void)
-{
-    patch_t *disk;
-    char *disk_name;
-    int y;
-    int xoffset = SCREENWIDTH - LOADING_DISK_W;
-    int yoffset = SCREENHEIGHT - LOADING_DISK_H;
-
-    if (M_CheckParm("-cdrom") > 0)
-        disk_name = DEH_String("STCDROM");
-    else
-        disk_name = DEH_String("STDISK");
-
-    disk = W_CacheLumpName(disk_name, PU_STATIC);
-
-    // Draw the disk to the screen:
-
-    V_DrawPatch(SCREENWIDTH - LOADING_DISK_W,
-                SCREENHEIGHT - LOADING_DISK_H,
-                0, disk);
-
-    disk_image = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
-    saved_background = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
-
-    for (y=0; y<LOADING_DISK_H; ++y) 
-    {
-        memcpy(disk_image + LOADING_DISK_W * y,
-               screens[0] + SCREENWIDTH * (y + yoffset) + xoffset,
-               LOADING_DISK_W);
-    }
-
-    Z_ChangeTag(disk, PU_CACHE);
-
-}
-
 void I_ShutdownGraphics(void)
 {
 	__dpmi_regs regs;
@@ -327,7 +284,41 @@ void I_ReadScreen(byte *scr)
 	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
 }
 
-// draw disk icon
+void I_InitDiskFlash (void)
+{
+    patch_t *disk;
+    char *disk_name;
+    int y;
+    int xoffset = SCREENWIDTH - LOADING_DISK_W;
+    int yoffset = SCREENHEIGHT - LOADING_DISK_H;
+
+    if (M_CheckParm("-cdrom") > 0)
+        disk_name = DEH_String("STCDROM");
+    else
+        disk_name = DEH_String("STDISK");
+
+    disk = W_CacheLumpName(disk_name, PU_STATIC);
+
+    /* Draw the disk to the screen */
+    V_DrawPatch(SCREENWIDTH - LOADING_DISK_W,
+                SCREENHEIGHT - LOADING_DISK_H,
+                0, disk);
+
+    disk_image = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+    saved_background = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+
+    for (y=0; y<LOADING_DISK_H; ++y) 
+    {
+        memcpy(disk_image + LOADING_DISK_W * y,
+               screens[0] + SCREENWIDTH * (y + yoffset) + xoffset,
+               LOADING_DISK_W);
+    }
+
+    Z_ChangeTag(disk, PU_CACHE);
+
+}
+
+/* draw disk icon */
 void I_BeginRead (void)
 {
     byte *screenloc = screens[0]
@@ -338,8 +329,7 @@ void I_BeginRead (void)
     if (!grmode || disk_image == NULL)
         return;
 
-    // save background and copy the disk image in
-
+    /* save background and copy the disk image in */
     for (y=0; y<LOADING_DISK_H; ++y)
     {
         memcpy(saved_background + y * LOADING_DISK_W,
@@ -351,10 +341,11 @@ void I_BeginRead (void)
 
         screenloc += SCREENWIDTH;
     }
+
 	I_Update();
 }
 
-// erase disk icon
+/* erase disk icon */
 void I_EndRead (void)
 {
     byte *screenloc = screens[0]
@@ -365,8 +356,7 @@ void I_EndRead (void)
     if (!grmode || disk_image == NULL)
         return;
 
-    // save background and copy the disk image in
-
+    /* save background and copy the disk image in */
     for (y=0; y<LOADING_DISK_H; ++y)
     {
         memcpy(screenloc,
@@ -376,6 +366,17 @@ void I_EndRead (void)
         screenloc += SCREENWIDTH;
     }
 	I_Update();
+}
+
+byte* I_ZoneBase (int*	size)
+{
+    *size = mb_used*1024*1024;
+    return (byte *) malloc (*size);
+}
+
+int  I_GetHeapSize (void)
+{
+    return mb_used*1024*1024;
 }
 
 byte*	I_AllocLow(int length)
@@ -429,29 +430,6 @@ static void TrapKey(void)
 
 	/* acknowledge the interrupt */
 	dos_outportb(0x20,0x20);
-}
-
-void I_ReadMouse(void)
-{
-	event_t ev;
-
-	/* mouse events */
-	if (!mouse_avail)
-		return;
-
-	ev.type = ev_mouse;
-
-	memset (&regs,0,sizeof(regs));
-	regs.x.ax = 3;                               // read buttons / position
-	dos_int86 (0x33);
-	ev.data1 = regs.x.bx;
-
-	regs.x.ax = 11;                              // read counters
-	dos_int86 (0x33);
-	ev.data2 = (short)regs.x.cx;
-	ev.data3 = -(short)regs.x.dx;
-
-	D_PostEvent (&ev);
 }
 
 /* =========================================================================== */
@@ -533,6 +511,67 @@ void   I_StartTic (void)
 
 
 /* ============================================================================ */
+void I_StartupMouse (void)
+{
+	if (M_CheckParm ("nomouse"))
+		return;
+
+	/* check for mouse */
+	regs.x.ax = 0;
+	dos_int86(0x33);
+	mouse_avail = regs.x.ax;
+	if (!mouse_avail)
+	{
+		DEH_printf ("No mouse found\n");
+		return;
+	}
+
+	mouse_buttons = regs.x.bx;
+	if (mouse_buttons > 3)
+		mouse_buttons = 3;
+	DEH_printf("%d-button mouse available\n", mouse_buttons);
+	mouseactive = true;
+}
+
+void I_ReadMouse (void)
+{
+	event_t ev;
+
+	/* mouse events */
+	if (!mouse_avail)
+		return;
+
+	ev.type = ev_mouse;
+
+	memset (&regs,0,sizeof(regs));
+	regs.x.ax = 3;			/* read buttons / position */
+	dos_int86 (0x33);
+	ev.data1 = regs.x.bx;
+
+	regs.x.ax = 11;			/* read counters */
+	dos_int86 (0x33);
+	ev.data2 = (short)regs.x.cx;
+	ev.data3 = -(short)regs.x.dx;
+
+	D_PostEvent (&ev);
+}
+
+void I_Init (void)
+{
+	novideo = M_CheckParm ("novideo"); 
+
+	DEH_printf("I_StartupMouse\n",1);
+	I_StartupMouse();
+	DEH_printf("I_StartupKeyboard\n",1);
+	dos_registerintr(9, TrapKey);
+}
+
+void I_ShutdownKeyboard (void)
+{
+	dos_restoreintr(9);
+}
+
+/* ============================================================================ */
 void I_InitNetwork (void)
 {
 	int i;
@@ -563,39 +602,3 @@ void I_InitNetwork (void)
 	doomcom->deathmatch = deathmatch;
 }
 
-static void I_StartupMouse (void)
-{
-	if (M_CheckParm ("nomouse"))
-		return;
-
-	/* check for mouse */
-	regs.x.ax = 0;
-	dos_int86(0x33);
-	mouse_avail = regs.x.ax;
-	if (!mouse_avail)
-	{
-		DEH_printf ("No mouse found\n");
-		return;
-	}
-
-	mouse_buttons = regs.x.bx;
-	if (mouse_buttons > 3)
-		mouse_buttons = 3;
-	DEH_printf("%d-button mouse available\n", mouse_buttons);
-	mouseactive = true;
-}
-
-void I_Init (void)
-{
-	novideo = M_CheckParm ("novideo"); 
-
-	DEH_printf("I_StartupMouse\n",1);
-	I_StartupMouse();
-	DEH_printf("I_StartupKeyboard\n",1);
-	dos_registerintr(9, TrapKey);
-}
-
-void I_ShutdownKeyboard (void)
-{
-	dos_restoreintr(9);
-}

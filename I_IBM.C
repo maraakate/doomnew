@@ -340,8 +340,6 @@ void I_Update (void)
 
 void I_InitGraphics(void)
 {
-	int i;
-
 	// grmode = 1; /* FS: Now in CFG */
 	pcscreen = destscreen = (byte *)0xa0000;
 	regs.w.ax = 0x13;
@@ -386,6 +384,90 @@ void I_ShutdownGraphics(void)
 void I_ReadScreen(byte *scr)
 {
 	memcpy(scr, screens[0], SCREENWIDTH*SCREENHEIGHT);
+}
+
+void I_InitDiskFlash (void)
+{
+    patch_t *disk;
+    char *disk_name;
+    int y;
+    int xoffset = SCREENWIDTH - LOADING_DISK_W;
+    int yoffset = SCREENHEIGHT - LOADING_DISK_H;
+
+    if (M_CheckParm("-cdrom") > 0)
+        disk_name = DEH_String("STCDROM");
+    else
+        disk_name = DEH_String("STDISK");
+
+    disk = W_CacheLumpName(disk_name, PU_STATIC);
+
+    /* Draw the disk to the screen */
+    V_DrawPatch(SCREENWIDTH - LOADING_DISK_W,
+                SCREENHEIGHT - LOADING_DISK_H,
+                0, disk);
+
+    disk_image = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+    saved_background = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
+
+    for (y=0; y<LOADING_DISK_H; ++y) 
+    {
+        memcpy(disk_image + LOADING_DISK_W * y,
+               screens[0] + SCREENWIDTH * (y + yoffset) + xoffset,
+               LOADING_DISK_W);
+    }
+
+    Z_ChangeTag(disk, PU_CACHE);
+
+}
+
+/* draw disk icon */
+void I_BeginRead (void)
+{
+    byte *screenloc = screens[0]
+                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
+                    + (SCREENWIDTH - LOADING_DISK_W);
+    int y;
+
+    if (!grmode || disk_image == NULL)
+        return;
+
+    /* save background and copy the disk image in */
+    for (y=0; y<LOADING_DISK_H; ++y)
+    {
+        memcpy(saved_background + y * LOADING_DISK_W,
+               screenloc,
+               LOADING_DISK_W);
+        memcpy(screenloc,
+               disk_image + y * LOADING_DISK_W,
+               LOADING_DISK_W);
+
+        screenloc += SCREENWIDTH;
+    }
+
+	I_Update();
+}
+
+/* erase disk icon */
+void I_EndRead (void)
+{
+    byte *screenloc = screens[0]
+                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
+                    + (SCREENWIDTH - LOADING_DISK_W);
+    int y;
+
+    if (!grmode || disk_image == NULL)
+        return;
+
+    /* save background and copy the disk image in */
+    for (y=0; y<LOADING_DISK_H; ++y)
+    {
+        memcpy(screenloc,
+               saved_background + y * LOADING_DISK_W,
+               LOADING_DISK_W);
+
+        screenloc += SCREENWIDTH;
+    }
+	I_Update();
 }
 
 /* =========================================================================== */
@@ -944,89 +1026,6 @@ byte *I_ZoneBase (int *size)
 }
 
 /* ============================================================================= */
-void I_InitDiskFlash (void)
-{
-    patch_t *disk;
-    char *disk_name;
-    int y;
-    int xoffset = SCREENWIDTH - LOADING_DISK_W;
-    int yoffset = SCREENHEIGHT - LOADING_DISK_H;
-    char buf[20];
-
-    if (M_CheckParm("-cdrom") > 0)
-        disk_name = DEH_String("STCDROM");
-    else
-        disk_name = DEH_String("STDISK");
-
-    disk = W_CacheLumpName(disk_name, PU_STATIC);
-
-    /* Draw the disk to the screen */
-    V_DrawPatch(SCREENWIDTH - LOADING_DISK_W,
-                SCREENHEIGHT - LOADING_DISK_H,
-                0, disk);
-
-    disk_image = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
-    saved_background = Z_Malloc(LOADING_DISK_W * LOADING_DISK_H, PU_STATIC, NULL);
-
-    for (y=0; y<LOADING_DISK_H; ++y) 
-    {
-        memcpy(disk_image + LOADING_DISK_W * y,
-               screens[0] + SCREENWIDTH * (y + yoffset) + xoffset,
-               LOADING_DISK_W);
-    }
-
-    Z_ChangeTag(disk, PU_CACHE);
-
-}
-
-/* draw disk icon */
-void I_BeginRead (void)
-{
-    byte *screenloc = screens[0]
-                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
-                    + (SCREENWIDTH - LOADING_DISK_W);
-    int y;
-
-    if (!grmode || disk_image == NULL)
-        return;
-
-    /* save background and copy the disk image in */
-    for (y=0; y<LOADING_DISK_H; ++y)
-    {
-        memcpy(saved_background + y * LOADING_DISK_W,
-               screenloc,
-               LOADING_DISK_W);
-        memcpy(screenloc,
-               disk_image + y * LOADING_DISK_W,
-               LOADING_DISK_W);
-
-        screenloc += SCREENWIDTH;
-    }
-        I_Update();
-}
-
-/* erase disk icon */
-void I_EndRead (void)
-{
-    byte *screenloc = screens[0]
-                    + (SCREENHEIGHT - LOADING_DISK_H) * SCREENWIDTH
-                    + (SCREENWIDTH - LOADING_DISK_W);
-    int y;
-
-    if (!grmode || disk_image == NULL)
-        return;
-
-    /* save background and copy the disk image in */
-    for (y=0; y<LOADING_DISK_H; ++y)
-    {
-        memcpy(screenloc,
-               saved_background + y * LOADING_DISK_W,
-               LOADING_DISK_W);
-
-        screenloc += SCREENWIDTH;
-    }
-	I_Update();
-}
 
 byte *I_AllocLow (int length)
 {
