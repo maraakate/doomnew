@@ -1,3 +1,14 @@
+10-21-15
+ - Various code reshuffling to maintain Watcom vs DJGPP easier.
+
+10-19-15
+ - Experimental SimulEyes VR support with DOOMVR.EXE
+ - Fix various things for OpenWatcom v1.90 compiler support.
+
+08-31-15
+ - Added DJGPP codepath (No sound!)
+ - Massive code clean up to fix various GCC warnings.
+
 11-03-14
  - Got a GUS and an SB-compatible living in harmony?  Awesome.
    Want to show off the difference?  Use -usesb at startup to force
