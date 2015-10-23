@@ -474,9 +474,14 @@ void D_ArbitrateNetStart (void)
 					netbuffer->retransmitfrom |= 0x20;
 				if (respawnparm)
 					netbuffer->retransmitfrom |= 0x10;
-				netbuffer->starttic = startepisode * 64 + startmap;
+                netbuffer->starttic = (startepisode-1) * 64 + startmap;
 				netbuffer->player = VERSION;
-				netbuffer->numtics = 0;
+
+                //netbuffer->numtics = 0;  //original code
+                //SG 4/14/98 quick hack - we fill up about 2 tic buffers
+                //should calculate our size/sizeof(ticcmd_t)
+                netbuffer->numtics = 2;
+
 				HSendPacket (i, NCMD_SETUP);
 			}
 

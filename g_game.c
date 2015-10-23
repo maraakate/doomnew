@@ -619,7 +619,7 @@ void G_Ticker (void)
     int		i;
     int		buf; 
     ticcmd_t*	cmd;
-    
+
     // do player reborns if needed
     for (i=0 ; i<MAXPLAYERS ; i++) 
 	if (playeringame[i] && players[i].playerstate == PST_REBORN) 
@@ -667,44 +667,46 @@ void G_Ticker (void)
     // and build new consistancy check
     buf = (gametic/ticdup)%BACKUPTICS; 
  
-    for (i=0 ; i<MAXPLAYERS ; i++)
-    {
-	if (playeringame[i]) 
-	{ 
-	    cmd = &players[i].cmd; 
- 
-	    memcpy (cmd, &netcmds[i][buf], sizeof(ticcmd_t)); 
- 
-	    if (demoplayback) 
-		G_ReadDemoTiccmd (cmd); 
-	    if (demorecording) 
-		G_WriteDemoTiccmd (cmd);
-	    
-	    // check for turbo cheats
-	    if (cmd->forwardmove > TURBOTHRESHOLD 
-		&& !(gametic&31) && ((gametic>>5)&3) == i )
-	    {
-		static char turbomessage[80];
-		extern char *player_names[4];
-		sprintf (turbomessage, DEH_String("%s is turbo!"),player_names[i]);
-		players[consoleplayer].message = turbomessage;
-	    }
-			
-	    if (netgame && !netdemo && !(gametic%ticdup) ) 
-	    { 
-		if (gametic > BACKUPTICS 
-		    && consistancy[i][buf] != cmd->consistancy) 
+	for (i=0 ; i<MAXPLAYERS ; i++)
+	{
+		if (playeringame[i]) 
 		{ 
-		    I_Error ("consistency failure (%i should be %i)",
-			     cmd->consistancy, consistancy[i][buf]); 
-		} 
-		if (players[i].mo) 
-		    consistancy[i][buf] = players[i].mo->x; 
-		else 
-		    consistancy[i][buf] = rndindex; 
-	    } 
+			cmd = &players[i].cmd; 
+
+			memcpy (cmd, &netcmds[i][buf], sizeof(ticcmd_t)); 
+ 
+		    if (demoplayback) 
+				G_ReadDemoTiccmd (cmd); 
+		    if (demorecording) 
+			G_WriteDemoTiccmd (cmd);
+
+		    /* check for turbo cheats */
+			/* killough 2/14/98, 2/20/98 -- only warn in netgames and demos */
+		    if ((netgame || demoplayback) && cmd->forwardmove > TURBOTHRESHOLD &&
+				!(gametic&31) && ((gametic>>5)&3) == i )
+			{
+				static char turbomessage[80];
+				extern char *player_names[];
+
+				sprintf (turbomessage, DEH_String("%s is turbo!"),player_names[i]);
+				players[consoleplayer].message = turbomessage;
+			}
+ 
+			if (netgame && !netdemo && !(gametic%ticdup) ) 
+			{
+				if (gametic > BACKUPTICS 
+				    && consistancy[i][buf] != cmd->consistancy) 
+				{ 
+				    I_Error ("consistency failure (%i should be %i)",
+					     cmd->consistancy, consistancy[i][buf]); 
+				} 
+				if (players[i].mo) 
+				    consistancy[i][buf] = players[i].mo->x; 
+				else 
+					consistancy[i][buf] = 0; // killough 2/14/98 -- was rndindex
+			} 
+		}
 	}
-    }
     
     // check for special buttons
     for (i=0 ; i<MAXPLAYERS ; i++)

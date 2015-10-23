@@ -133,7 +133,7 @@ clean : .SYMBOLIC
  del *.map
  del dndebug.txt
  del out.txt
- 
+
 final : .SYMBOLIC
  wlink @doomnew.lnk
  copy d.exe stripd.exe
