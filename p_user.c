@@ -47,13 +47,7 @@ void P_Thrust (player_t* player, angle_t angle, fixed_t move)
 void P_CalcHeight (player_t* player) 
 {
 	int		angle;
-	int maxbob;
 	fixed_t	bob;
-	
-	if (headBob < 1)
-		maxbob = 0; // FS: Hate bob
-	else
-		maxbob = 0x100000;
 
 	// Regular movement bobbing
 	// (needs to be calculated for gun swing
@@ -61,12 +55,19 @@ void P_CalcHeight (player_t* player)
 	// OPTIMIZE: tablify angle
 	// Note: a LUT allows for effects
 	//  like a ramp with low health.
-	player->bob = FixedMul (player->mo->momx, player->mo->momx) + FixedMul (player->mo->momy,player->mo->momy);
-	
-	player->bob >>= 2;
 
-	if (player->bob>maxbob)
-		player->bob = maxbob;
+	if (!headBob && !netgame) /* FS: FIXME: Apparently desyncs netgames */
+	{
+		player->bob = 0;
+	}
+	else
+	{
+		player->bob = FixedMul (player->mo->momx, player->mo->momx) + FixedMul (player->mo->momy,player->mo->momy);
+		player->bob >>= 2;
+
+		if (player->bob > MAXBOB)
+			player->bob = MAXBOB;
+	}
 
 	if ((player->cheats & CF_NOMOMENTUM) || !onground)
 	{
@@ -75,7 +76,11 @@ void P_CalcHeight (player_t* player)
 		if (player->viewz > player->mo->ceilingz-4*FRACUNIT)
 			player->viewz = player->mo->ceilingz-4*FRACUNIT;
 
-		player->viewz = player->mo->z + player->viewheight;
+		// The following line was in the Id source and appears      // phares 2/25/98
+		// to be a bug. player->viewz is checked in a similar
+		// manner at a different exit below.
+
+		// player->viewz = player->mo->z + player->viewheight;
 		return;
 	}
 		
@@ -113,8 +118,6 @@ void P_CalcHeight (player_t* player)
 	if (player->viewz > player->mo->ceilingz-4*FRACUNIT)
 		player->viewz = player->mo->ceilingz-4*FRACUNIT;
 
-	if (headBob < 1)
-		bob = player->bob = 0; // FS: Hate bob
 
 }
 
@@ -159,14 +162,13 @@ void P_MovePlayer (player_t* player)
 	}
 }	
 
-
+#define ANG5 (ANG90/18)
 
 //
 // P_DeathThink
 // Fall on your face when dying.
 // Decrease POV height to floor height.
 //
-#define ANG5   	(ANG90/18)
 
 void P_DeathThink (player_t* player)
 {
@@ -208,12 +210,10 @@ void P_DeathThink (player_t* player)
 	}
 	else if (player->damagecount)
 		player->damagecount--;
-	
 
 	if (player->cmd.buttons & BT_USE)
 		player->playerstate = PST_REBORN;
 }
-
 
 
 //
@@ -335,25 +335,10 @@ void P_PlayerThink (player_t* player)
 	if (player->bonuscount)
 		player->bonuscount--;
 
-	
 	// Handling colormaps.
-	if (player->powers[pw_invulnerability])
-	{
-		if (player->powers[pw_invulnerability] > 4*32 || (player->powers[pw_invulnerability]&8) )
-			player->fixedcolormap = INVERSECOLORMAP;
-		else
-			player->fixedcolormap = 0;
-	}
-	else if (player->powers[pw_infrared])	
-	{
-		if (player->powers[pw_infrared] > 4*32 || (player->powers[pw_infrared]&8) )
-		{
-			// almost full bright
-			player->fixedcolormap = 1;
-		}
-		else
-			player->fixedcolormap = 0;
-	}
-	else
-		player->fixedcolormap = 0;
+	// killough 3/20/98: reformat to terse C syntax
+
+	player->fixedcolormap = player->powers[pw_invulnerability] > 4*32 ||
+		player->powers[pw_invulnerability] & 8 ? INVERSECOLORMAP :
+		player->powers[pw_infrared] > 4*32 || player->powers[pw_infrared] & 8;
 }

@@ -679,7 +679,7 @@ P_SetupLevel
     //	UNUSED P_ConnectSubsectors ();
 
     // preload graphics
-    if(!noprecache) // FS: No graphics precaching
+    if( (!noprecache) || (noprecache && netgame)) /* FS: Skip precaching, except in netgames */
 	{
 	    if (precache)
 			R_PrecacheLevel ();
