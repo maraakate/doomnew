@@ -239,13 +239,7 @@ void G_BuildTiccmd (ticcmd_t* cmd)
 #endif
 
     strafe = gamekeydown[key_strafe] || mousebuttons[mousebstrafe] || joybuttons[joybstrafe]; 
-    speed = gamekeydown[key_speed] || joybuttons[joybspeed];
-
-	if (!demoplayback)
-	{
-		if (gamekeydown[key_speed] || joybuttons[joybspeed]) // FS: could cheat with ultrafast movement, from DOSDOOM.
-			speed = !speed;
-	}
+    speed = autorun || gamekeydown[key_speed] || joybuttons[joybspeed];
 
     forward = side = 0;
    

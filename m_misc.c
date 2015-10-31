@@ -173,6 +173,8 @@ int noprecache;
 int noquitsound;
 int nowipe;
 int usePalFlash;
+int autorun;
+
 /* FS: For custom weapon binds */
 int	use_wpnbinds;
 int	wpn_shotgun;
@@ -297,6 +299,7 @@ default_t	extendeddefaults[] =
 	{ "noprecache", &noprecache, 0}, // FS: No graphics precaching
 	{ "noquitsound", &noquitsound, 0}, // FS: No quit sound
 	{ "nowipe", &nowipe, 0}, // FS: No Wipes
+	{ "autorun", &autorun, 1}, /* FS: Autorun */
 
 	// FS: Use custom weapon binds
 	{ "use_wpnbinds", &use_wpnbinds, 0},

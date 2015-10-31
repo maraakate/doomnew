@@ -1539,7 +1539,6 @@ boolean M_Responder (event_t* ev)
 				}
 				break;
 #endif
-
 			case KEY_MINUS:         // Screen size down
 				if (automapactive || chat_on)
 					return false;

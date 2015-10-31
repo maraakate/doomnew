@@ -23,7 +23,6 @@
 #define MAXBOB	0x100000	
 
 boolean		onground;
-extern int headBob; // FS: Head bob toggle
 
 //
 // P_Thrust
@@ -138,23 +137,11 @@ void P_MovePlayer (player_t* player)
 	//  if not onground.
 	onground = (player->mo->z <= player->mo->floorz);
 
-	if(demoplayback) // FS: Was desyncing demos
-	{
-		if (cmd->forwardmove && onground)
-			P_Thrust (player, player->mo->angle, cmd->forwardmove*2048);
+	if (cmd->forwardmove && onground)
+		P_Thrust (player, player->mo->angle, cmd->forwardmove*2048);
 	
-		if (cmd->sidemove && onground)
-			P_Thrust (player, player->mo->angle-ANG90, cmd->sidemove*2048);
-	}
-
-	else
-	{
-		if (cmd->forwardmove && onground)
-			P_Thrust (player, player->mo->angle, cmd->forwardmove*2048*2); // FS: Was 2048
-	
-		if (cmd->sidemove && onground)
-			P_Thrust (player, player->mo->angle-ANG90, cmd->sidemove*2048*2); // FS: Was 2048
-	}
+	if (cmd->sidemove && onground)
+		P_Thrust (player, player->mo->angle-ANG90, cmd->sidemove*2048);
 
 	if ( (cmd->forwardmove || cmd->sidemove) && player->mo->state == &states[S_PLAY] )
 	{

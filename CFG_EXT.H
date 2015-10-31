@@ -10,6 +10,7 @@ extern int noprecache;
 extern int noquitsound;
 extern int nowipe;
 extern int usePalFlash;
+extern int autorun;
 
 /* FS: Custom weapon keys */
 extern int	use_wpnbinds;
