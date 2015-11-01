@@ -175,6 +175,10 @@ int nowipe;
 int usePalFlash;
 int autorun;
 
+/* FS: SimulEyes VR Goggles stuff */
+int vrdist;
+int vrangle;
+
 /* FS: For custom weapon binds */
 int	use_wpnbinds;
 int	wpn_shotgun;
@@ -310,7 +314,11 @@ default_t	extendeddefaults[] =
 	{ "disk_flash_icon", &grmode, 1 }, // FS: Disk Flashing
 	{ "deh_apply_cheats", &deh_apply_cheats, 1}, // FS: Apply DEHacked Cheats
 	{ "deh_internal", &deh_internal, 1}, // FS: Load DEHs from WADs
-	{ "dndebug", &dndebug, 0} // FS: Verbose debugging for my sanity
+	{ "dndebug", &dndebug, 0}, // FS: Verbose debugging for my sanity
+
+	/* FS: SimulEyes VR Goggles stuff */
+	{ "vrdist", &vrdist, 157286 },
+	{ "vrangle", &vrangle, 4 }
 };
 
 int numextendeddefaults; // FS
@@ -371,7 +379,7 @@ void M_SaveExtendedDefaults (void)
 			extendeddefaults[i].location = &extendeddefaults[i].untranslated;
 #endif
 
-		if (extendeddefaults[i].defaultvalue > -0xfff && extendeddefaults[i].defaultvalue < 0xfff)
+		if ((extendeddefaults[i].defaultvalue > -0xfff && extendeddefaults[i].defaultvalue < 0xfff) || !strcmp(extendeddefaults[i].name, "vrdist")) /* FS: FIXME HACK: Hack it up, johnny. */
 		{
 		    v = *extendeddefaults[i].location;
 		    fprintf (f,"%s\t\t%i\n",extendeddefaults[i].name,v);
@@ -383,7 +391,6 @@ void M_SaveExtendedDefaults (void)
     }
 	
     fclose (f);
-
 }
 
 

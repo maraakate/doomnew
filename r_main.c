@@ -34,17 +34,18 @@
 #include "r_sky.h"
 #include "i_system.h"
 
+#include "hu_stuff.h"
+#include "m_menu.h"
+#include "st_stuff.h"
+
 #ifdef USE_VRGOGGLES
 #include "svrdos4g.h"
 
-#define DEFAULTVRDIST  157286
-#define DEFAULTVRANGLE 4
-
 extern int vrangle, vrdist;
 #endif // USE_VRGOGGLES
+extern boolean usevrgoggles;
 
 extern	byte* screens[5];
-extern boolean usevrgoggles;
 
 // Fineangles in the SCREENWIDTH wide window.
 #define FIELDOFVIEW		2048	
@@ -983,32 +984,24 @@ void R_RenderPlayerView (player_t* player)
 	// Check for new console commands.
 	NetUpdate ();
 
-	if(usevrgoggles)
+	if(usevrgoggles) /* FS: Now draw the Right Eye, but this time don't poll the NetUpdate as it's unnecessary to do it so many times and this happens so quickly */
 	{
+		/* FS: Gotta draw all the HUD/Messages stuff twice or it's only going to come out of one eye. */
+		ST_Drawer (viewheight == 200, false );
+		HU_Drawer();
+		M_Drawer();
+
 		R_SetupFrame_VRRight(player);
+
 		// Clear buffers.
 		R_ClearClipSegs ();
 		R_ClearDrawSegs ();
 		R_ClearPlanes ();
 		R_ClearSprites ();
 
-		// check for new console commands.
-		NetUpdate ();
-
 		// The head node is the last node output.
 		R_RenderBSPNode (numnodes-1);
-
-		// Check for new console commands.
-		NetUpdate ();
-
 		R_DrawPlanes ();
-
-		// Check for new console commands.
-		NetUpdate ();
-
 		R_DrawMasked ();
-
-		// Check for new console commands.
-		NetUpdate ();
 	}
 }

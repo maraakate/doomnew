@@ -111,7 +111,7 @@ void F_StartFinale (void)
 			}
 			break;
 		}
-	  
+
 		// DOOM II and missions packs with E1, M34
 		case commercial:
 		{
@@ -188,6 +188,8 @@ void F_StartFinale (void)
 			break;
 	}
 	
+	I_ShutdownVRGoggles(false);
+
 	finalestage = 0;
 	finalecount = 0;
 

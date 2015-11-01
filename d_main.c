@@ -89,7 +89,6 @@ boolean	singletics = false; // debug flag to cancel adaptiveness
 //extern  int	musicVolume;
 
 extern boolean	inhelpscreens;
-extern boolean	usevrgoggles;
 
 skill_t	startskill;
 int	startepisode;
@@ -350,8 +349,7 @@ void D_Display (void)
 	{
 		if (fullscreen) // FS: Full screen new school
 			ST_Drawer (viewheight == 200, redrawsbar );
-		if(!usevrgoggles)
-			I_Update ();			  // page flip or blit buffer
+		I_Update ();			  // page flip or blit buffer
 		return;
 	}
 
@@ -374,8 +372,7 @@ void D_Display (void)
 			done = wipe_ScreenWipe(wipe_Melt, 0, 0, SCREENWIDTH, SCREENHEIGHT, tics);
 			//I_UpdateNoBlit ();	// FS: Not needed.
 			M_Drawer ();							// menu is drawn even on top of wipes
-			if(!usevrgoggles)
-				I_Update ();					  // page flip or blit buffer
+			I_Update ();					  // page flip or blit buffer
 		}
 		while (!done);
 	}
@@ -501,6 +498,9 @@ void D_DoAdvanceDemo (void)
 				pagetic = 170;
 			gamestate = GS_DEMOSCREEN;
 			pagename = DEH_String("TITLEPIC");
+
+			I_ShutdownVRGoggles(false);
+
 			if ( gamemode == commercial )
 				S_StartMusic(mus_dm2ttl);
 			else
@@ -513,6 +513,7 @@ void D_DoAdvanceDemo (void)
 			pagetic = 200;
 			gamestate = GS_DEMOSCREEN;
 			pagename = DEH_String("CREDIT");
+			I_ShutdownVRGoggles(false);
 			break;
 		case 3:
 			G_DeferedPlayDemo (DEH_String("demo2"));
@@ -533,6 +534,7 @@ void D_DoAdvanceDemo (void)
 				else
 				  pagename = DEH_String("HELP2");
 			}
+			I_ShutdownVRGoggles(false);
 			break;
 		case 5:
 			G_DeferedPlayDemo (DEH_String("demo3"));

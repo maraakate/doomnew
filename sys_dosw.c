@@ -307,9 +307,6 @@ void I_SetPalette(byte *palette)
 /* ============================================================================ */
 byte *pcscreen, *destscreen, *destview;
 boolean usevrgoggles = false;
-int vrdist = 157286;
-int vrangle = 4;
-
 
 void I_InitVRGoggles (void)
 {
@@ -318,6 +315,14 @@ void I_InitVRGoggles (void)
 		usevrgoggles = false;
 		return;
 	}
+
+	if(netgame)
+	{
+		I_Error("Can't use VR Goggles in a netgame!\n");
+	}
+
+	if(usevrgoggles) /* FS: Already in this mode, don't fool with it */
+		return;
 
 #ifdef USE_VRGOGGLES
 	usevrgoggles = true;
@@ -329,11 +334,15 @@ void I_InitVRGoggles (void)
 	SVRDosSetRegistration(TRUE);
 	SVRDosSetImage(LEFT,0,0,320,200,pcscreen);
 	SVRDosSetImage(RIGHT,0,0,320,200,pcscreen);
+	I_SetPalette((byte *)W_CacheLumpName("PLAYPAL", PU_CACHE));
 #endif
 }
 
 void I_Update (void)
 {
+	if(usevrgoggles)
+		return;
+
 	/* blit screen to video */
 	memcpy(pcscreen, screens[0], SCREENHEIGHT*SCREENWIDTH);
 }
@@ -350,6 +359,25 @@ void I_InitGraphics(void)
 	I_InitVRGoggles();
 }
 
+
+void I_ShutdownVRGoggles (boolean exit)
+{
+#ifdef USE_VRGOGGLES
+	if(usevrgoggles)
+	{
+		SVRDosSetMode(SVR_320_200);
+		SVRDosSetRegistration(FALSE);
+		if (exit)
+			SVRDosExit();
+		usevrgoggles = false;
+		pcscreen = destscreen = (byte *)0xa0000;
+		regs.w.ax = 0x13;
+		int386(0x10, &regs, &regs); /* FS: Compiler Warning */
+		I_SetPalette((byte *)W_CacheLumpName("PLAYPAL", PU_CACHE));
+	}
+#endif
+}
+
 void I_ShutdownGraphics(void)
 {
     int     i;
@@ -361,17 +389,7 @@ void I_ShutdownGraphics(void)
 	Z_Free(flattranslation);
 	Z_Free(sprites);
 
-#ifdef USE_VRGOGGLES
-	if(usevrgoggles)
-	{
-		SVRDosSetMode(SVR_320_200);
-		SVRDosSetRegistration(FALSE);
-		SVRDosExit();
-		pcscreen = destscreen = (byte *)0xa0000;
-		regs.w.ax = 0x13;
-		int386(0x10, &regs, &regs); /* FS: Compiler Warning */
-	}
-#endif
+	I_ShutdownVRGoggles(true);
 
 	if(*(byte *)0x449 == 0x13) /* don't reset mode if it didn't get set */
 	{

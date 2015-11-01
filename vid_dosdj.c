@@ -16,7 +16,6 @@ static byte *saved_background = NULL; // FS: From Chocolate Doom
 #define LOADING_DISK_H 16
 
 int grmode;
-int vrdist = 0, vrangle = 0;
 boolean novideo; /* if true, stay in text mode for debugging */
 boolean usevrgoggles = false;
 
@@ -64,6 +63,16 @@ void I_SetPalette(byte *palette)
 	{
 		outportb(PEL_DATA, (gammatable[usegamma][*palette++])>>2);
 	}
+}
+
+void I_InitVRGoggles (void)
+{
+	/* Not in DJGPP */
+}
+
+void I_ShutdownVRGoggles (boolean exit)
+{
+	/* Not in DJGPP */
 }
 
 void I_Update (void)

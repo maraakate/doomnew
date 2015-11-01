@@ -89,6 +89,10 @@ void I_Error (char *error, ...);
 
 void I_ShutdownKeyboard (void);
 
+/* FS: SimulEyes VR Goggles stuff */
+void I_InitVRGoggles (void);
+void I_ShutdownVRGoggles (boolean exit);
+
 #endif
 //-----------------------------------------------------------------------------
 //

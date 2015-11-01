@@ -466,6 +466,8 @@ void AM_initVariables(void)
 	thinker_t *think; // FS
 	mobj_t *mo; // FS
 	
+	I_ShutdownVRGoggles(false);
+
 	automapactive = true;
 	fb = screens[0];
 
@@ -496,8 +498,6 @@ void AM_initVariables(void)
 	old_m_y = m_y;
 	old_m_w = m_w;
 	old_m_h = m_h;
-
-
 
 	// FS: load in the location of keys, if in baby mode
 	memset(CardPoints, 0, sizeof(vertex_t)*6);
@@ -611,6 +611,8 @@ void AM_LevelInit(void)
 void AM_Stop (void)
 {
 	static event_t st_notify = { 0, ev_keyup, AM_MSGEXITED };
+
+	I_InitVRGoggles();
 
 	AM_unloadPics();
 	automapactive = false;
@@ -1192,8 +1194,8 @@ void AM_drawWalls(void)
 					else
 						AM_drawMline(&l, WALLCOLORS+lightlev);
 				}
-                                /*
-                                else if(lines[i].special > 25 && lines[i].special < 35)
+/*
+				else if(lines[i].special > 25 && lines[i].special < 35)
 				{
 					switch(lines[i].special)
 					{
@@ -1213,8 +1215,8 @@ void AM_drawWalls(void)
 							break;
 					}
 				}
-                                */
-                                else if (lines[i].backsector->floorheight != lines[i].frontsector->floorheight)
+*/
+				else if (lines[i].backsector->floorheight != lines[i].frontsector->floorheight)
 				{
 					AM_drawMline(&l, FDWALLCOLORS + lightlev); // floor level change
 				}

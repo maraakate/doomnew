@@ -498,9 +498,10 @@ void G_DoLoadLevel (void)
     sendpause = sendsave = paused = false; 
     memset (mousebuttons, 0, sizeof(mousebuttons)); 
     memset (joybuttons, 0, sizeof(joybuttons)); 
+	I_InitVRGoggles();
 } 
  
- 
+
 //
 // G_Responder  
 // Get info needed to make ticcmd_ts for the players.

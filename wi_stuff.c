@@ -1769,6 +1769,7 @@ void WI_initVariables(wbstartstruct_t* wbstartstruct)
 
 void WI_Start(wbstartstruct_t* wbstartstruct)
 {
+	I_ShutdownVRGoggles(false);
 
 	WI_initVariables(wbstartstruct);
 	WI_loadData();
