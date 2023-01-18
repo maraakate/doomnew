@@ -11,6 +11,7 @@ extern int noquitsound;
 extern int nowipe;
 extern int usePalFlash;
 extern int autorun;
+extern int secretsautomap; /* FS: By request. */
 
 /* FS: Custom weapon keys */
 extern int	use_wpnbinds;

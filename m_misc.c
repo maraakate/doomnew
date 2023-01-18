@@ -174,6 +174,7 @@ int noquitsound;
 int nowipe;
 int usePalFlash;
 int autorun;
+int secretsautomap; /* FS: By request. */
 
 /* FS: SimulEyes VR Goggles stuff */
 int vrdist;
@@ -304,6 +305,7 @@ default_t	extendeddefaults[] =
 	{ "noquitsound", &noquitsound, 0}, // FS: No quit sound
 	{ "nowipe", &nowipe, 0}, // FS: No Wipes
 	{ "autorun", &autorun, 1}, /* FS: Autorun */
+	{ "secretsautomap", &secretsautomap, 1}, /* FS: By request. */
 
 	// FS: Use custom weapon binds
 	{ "use_wpnbinds", &use_wpnbinds, 0},

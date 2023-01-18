@@ -1,3 +1,7 @@
+01-18-23
+ - Add secretesautomap CFG option and -nosecretsautomap
+   startup parm by requset.
+ 
 10-21-15
  - Various code reshuffling to maintain Watcom vs DJGPP easier.
 

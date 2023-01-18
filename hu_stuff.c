@@ -615,21 +615,26 @@ void HU_SetupTimeText(void)
 
 void HU_Drawer(void)
 {
-
     HUlib_drawSText(&w_message);
     HUlib_drawIText(&w_chat);
     if (automapactive)
     {
 		HUlib_drawTextLine(&w_title, false);
-		HU_SetupSecretsText(); // FS: SECRETS FOUND automap text
-		if(drawTime)
+
+		if (secretsautomap)
+		{
+			HU_SetupSecretsText(); // FS: SECRETS FOUND automap text
+		}
+
+		if (drawTime)
+		{
 			HU_SetupTimeText(); // FS: Time clock on automap text
+		}
 	}
 }
 
 void HU_Erase(void)
 {
-
     HUlib_eraseSText(&w_message);
     HUlib_eraseIText(&w_chat);
     HUlib_eraseTextLine(&w_title);
@@ -639,7 +644,6 @@ void HU_Erase(void)
 
 void HU_Ticker(void)
 {
-
     int i, rc;
     char c;
 

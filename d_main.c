@@ -1522,6 +1522,11 @@ void D_DoomMain (void)
 		noprecache = 1;
 	}
 
+	if (M_CheckParm("-nosecretsautomap")) /* FS */
+	{
+		secretsautomap = 0;
+	}
+
 	if ( gameaction != ga_loadgame )
 	{
 	  	if (autostart || netgame)
