@@ -7,7 +7,7 @@ libpath %WATCOM%\lib386\dos
 libpath 3rdparty\libs
 lib noemu387.lib
 lib dmx_s
-lib svr4dos4s
+lib svr_s
 #sys dos4g
 format os2 le
 name d
